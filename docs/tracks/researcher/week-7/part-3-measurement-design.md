@@ -130,7 +130,7 @@ python W7.3-free-public-data.py
 ```text
 Saved uniswap_ethereum_90days.csv: 90 dates, YYYY-MM-DD to YYYY-MM-DD (UTC)
 Saved W7.3-data-provenance.txt and W7.3-source-snapshot.json
-Open CSV in LibreOffice Calc to chart daily volume and compare the first and last 30 days.
+Open CSV in LibreOffice Calc to chart daily volume and compare the first, middle and last 30 days.
 ```
 
 The dates change with the retrieval date. You can open the CSV in another spreadsheet with equivalent charting and formula support. The run creates exactly three files:
@@ -317,7 +317,7 @@ are not expected to match the dated fallback.
 
 Spot-check two dates with `WHERE day_utc IN
 (DATE 'YYYY-MM-DD', DATE 'YYYY-MM-DD')`, replacing the placeholders. Compare
-their values to the snapshot's `ethereum_total_usd`; hand-sum the Ethereum
+their values to `chain_breakdown.ethereum_total_usd` in the snapshot; hand-sum the Ethereum
 version entries for one date.
 
 ### Worked query: a different question
