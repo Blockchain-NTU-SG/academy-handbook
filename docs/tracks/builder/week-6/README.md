@@ -23,4 +23,6 @@ weekly submission.
 
 **Required estimate: 165 minutes (2 h 45 min).** These are approximate learner-time estimates, not deadlines; revise them as learner evidence improves. Optional exploration is outside the estimate.
 
+Set aside separate time for connecting and checking the wallet, implementing the flow, and collecting evidence. Faucet or RPC waiting time can extend elapsed time.
+
 **Assessment:** 3 Part tasks × 100 points = **300 points** in the Academy progression. Academy participants submit each Part for a **Complete** or **Revise** review. Independent readers may use the criteria to self-check without formal point tracking. There are no partial scores.

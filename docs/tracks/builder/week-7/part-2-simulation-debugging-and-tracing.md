@@ -250,28 +250,14 @@ Part. They become useful when contracts call other contracts.
 
 ## Hands-on task
 
-The lab is on the `w6-2-broken-dapp` branch of your starter repository. This
-existing branch name is kept for starter compatibility. It is
-a finished version of the Registry app, with a wallet connection, your record,
-a form to update it and an activity list, and it has been broken in several
-places.
+The debugging workspace contains selected faults for this Part. You can use
+it even if your own W6 frontend is unfinished.
 
-1. **Get the lab and run it.** Commit and preserve your existing W5 work
-   first. Create your own working branch from the shared remote lab branch
-   (replace `yourname` with your identifier). Run these commands from the
-   starter repository root in Bash, zsh or WSL. If `.env` already exists,
-   keep it and add only any missing lab settings rather than overwriting it:
-
-   ```bash
-   git fetch origin
-   git switch -c w6-2-yourname origin/w6-2-broken-dapp
-   npm ci
-   if [ ! -f .env ]; then cp .env.example .env; fi
-   npm run dev
-   ```
-
-   Commit fixes on your own branch; do not push them back to the shared
-   `w6-2-broken-dapp` branch.
+1. **Get the lab and run it.** Open the
+   [Starter's W7P2 workspace instructions](https://github.com/Blockchain-NTU-SG/academy-builder-starter#open-the-w7p2-debugging-workspace).
+   They create a separate folder containing the pinned lab and its tools.
+   When Vite starts, open its local URL or the private forwarded port. Keep
+   your lab notes and changes in that folder.
 
    Connect MetaMask on **Ethereum Sepolia**, using your Academy test wallet
    with a little test ETH.

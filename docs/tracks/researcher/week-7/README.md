@@ -23,4 +23,6 @@ There is no separate weekly submission.
 
 **Required estimate: 140 minutes (2 h 20 min).** These are approximate learner-time estimates, not deadlines; revise them as learner evidence improves. Optional exploration is outside the estimate.
 
+For Part 3, set aside separate blocks for data retrieval and validation, SQL, and charting and cross-checking. Provider interruptions can add elapsed time. Use the dated fallback under the conditions in the Part.
+
 **Assessment:** 3 Part tasks × 100 points = **300 points** in the Academy progression. Academy participants submit each Part for a **Complete** or **Revise** review. Independent readers may use the criteria to self-check without formal point tracking. There are no partial scores.

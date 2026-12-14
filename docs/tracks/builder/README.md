@@ -13,13 +13,17 @@ interfaces and reliable evidence.
 
 This Deep Dive begins after Foundation's Solidity, Remix, ABI and RPC
 introduction. It is not another smart-contract introduction. No programming
-background beyond Foundation is assumed; Week 5 Part 1 introduces the local
+background beyond Foundation is assumed; Week 5 Part 1 introduces the
 development tools and terminal workflow before the later Parts use them.
 
 Builder is the selected capability path for W5–W8. W9–W10 Project Work applies
 the Builder capability developed in the Deep Dive. The application domain and
 project idea can evolve through W5–W8; W9 is when the learner scopes a realistic
 Project Brief and receives feedback.
+
+## Set up your workspace
+
+Start with the [Builder starter README](https://github.com/Blockchain-NTU-SG/academy-builder-starter#readme). Use its local workflow for macOS, Linux or Windows with WSL. The Codespaces workflow is a preview while the hosted wallet flow is being tested. If your project stalls, keep your branch and use the [Starter recovery guide](https://github.com/Blockchain-NTU-SG/academy-builder-starter#resume-after-a-blocker). For live blockers, see [Sepolia troubleshooting](../../getting-started/testnet-troubleshooting.md).
 
 ## Weeks
 
