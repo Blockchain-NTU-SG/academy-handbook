@@ -344,7 +344,7 @@ transaction or use test ETH. Timing and other terminal formatting may differ.
 :::
 
 **Out of scope:** deploying anything, changing the contract and changing the
-frontend. Those come in Parts 2 to 4.
+frontend. Contract work follows in W5P2 and W5P3. Frontend integration starts in W6P1.
 
 ::: tip If something fails
 Read the error first. Most first-run problems are the wrong Node version
