@@ -16,6 +16,9 @@ Has the learner demonstrated the minimum meaningful understanding or practical c
 
 Ask whether another reviewer could verify the claimed action or reasoning from the submission. A plain but correct explanation backed by a valid receipt can pass. A polished explanation with a mainnet link where Sepolia evidence is required needs revision. A conclusion supported by the learner's evidence can pass even if the reviewer would draw a different defensible conclusion.
 
+- **Builder.** Accept a clear explanation and a successful Sepolia receipt when the interface styling is plain. Request revision if the receipt shows the transaction reverted and the criterion requires a successful write.
+- **Researcher.** Accept an unstyled chart when it covers the required observations and the learner can reproduce their result. Request revision if the chart omits days and the missing coverage could change the finding.
+
 1. Open the published checklist and identify the essential outcomes.
 2. Confirm links, network or source, scope and observable results.
 3. Check the learner's explanation of the decisions and evidence. If a necessary link or material part is missing, ask for the smallest revision that establishes competence.
