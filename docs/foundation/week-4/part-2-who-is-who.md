@@ -372,3 +372,11 @@ you to do.
 
 *Named organisations are illustrative examples, not recommendations.*
 :::
+
+## Self-check
+
+A company builds a popular frontend for a protocol. What evidence would show it can change the deployed contract?
+
+::: details Answer
+Look for upgrade permissions, admin roles and governance records. Operating a frontend is evidence of control over that interface.
+:::

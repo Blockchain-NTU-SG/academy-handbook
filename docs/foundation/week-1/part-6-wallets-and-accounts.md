@@ -281,3 +281,11 @@ wrong somewhere it does not matter.
 - [MyFirstNFT](https://nft.myfirstweb3.xyz/) — Reuse (permission granted, LXDAO); hot/cold wallet visual
 - [MetaMask — Support](https://support.metamask.io/) — Link, referenced only
 :::
+
+## Self-check
+
+Your wallet app is removed from your phone. What decides whether you can still control the address?
+
+::: details Answer
+Access to the signing key, for example through the correct recovery phrase, determines control. The balance is recorded on chain.
+:::

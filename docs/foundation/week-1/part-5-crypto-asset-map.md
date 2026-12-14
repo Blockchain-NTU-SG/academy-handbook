@@ -266,3 +266,11 @@ generalises it into a tool you can point at anything.
 *Named assets are illustrative examples chosen for recognisability, not
 recommendations. Nothing here is financial advice.*
 :::
+
+## Self-check
+
+Two tokens trade at the same price. What extra fact helps compare their economic roles?
+
+::: details Answer
+Ask what each token lets a holder do, such as paying network fees, claiming a redeemable asset or voting. A price alone does not tell you its rights.
+:::

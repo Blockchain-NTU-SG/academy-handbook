@@ -279,3 +279,11 @@ over.
 - [ethereum.org — Smart contract security](https://ethereum.org/developers/docs/smart-contracts/security/) — Reuse (CC BY 4.0), adapted
 - [GitHub Docs — About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) — Reuse (CC BY 4.0), adapted
 :::
+
+## Self-check
+
+An AI tool suggests an unfamiliar command that writes to a contract. What would you verify before using it?
+
+::: details Answer
+Check the command against official docs, inspect the network and address, and verify the intended state change in a safe test environment.
+:::

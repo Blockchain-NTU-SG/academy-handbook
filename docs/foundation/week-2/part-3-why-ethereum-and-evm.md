@@ -288,3 +288,11 @@ for you to still own the thing tomorrow — exactly what
 - [ethereum.org — Smart contracts](https://ethereum.org/developers/docs/smart-contracts/) — Reuse (CC BY 4.0), adapted
 - [Monad documentation](https://docs.monad.xyz/) — Link, referenced for the EVM-compatible Layer 1 example
 :::
+
+## Self-check
+
+Two networks run the same EVM contract. Can a state change on one update the state on the other automatically?
+
+::: details Answer
+Each network runs the code against its own state. Transferring information between them requires a separate mechanism.
+:::

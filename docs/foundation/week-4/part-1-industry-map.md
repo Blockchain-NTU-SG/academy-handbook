@@ -378,3 +378,11 @@ its off-chain verification — so *that* is what you investigate, and
 *Named organisations and protocols are illustrative examples chosen for
 recognisability, not recommendations or endorsements.*
 :::
+
+## Self-check
+
+Users pay a swap fee. What would you look up to estimate how much the protocol keeps?
+
+::: details Answer
+Find how the fee splits between recipients, then apply the retained share within the same scope and time window.
+:::

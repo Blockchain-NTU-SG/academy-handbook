@@ -29,6 +29,23 @@ out.
 
 **Anchor Mission:** [Week 4 mission](./anchor-mission.md) · 100 points
 
+## Essential learning path
+
+Choose tools that fit a Web3 question and explain which track capability you want to practise.
+
+Use the tool map and the optional track previews, then complete the Track Selection Card in the Anchor Mission. Use the industry map as a reference as you encounter new actors.
+
+## Try both tracks
+
+Both previews are optional. Use a Registry record, a short message an account can store on chain, to see how each track approaches the same system.
+
+- **Builder** (about 10–20 minutes once your workspace opens). Open the [Builder starter](https://github.com/Blockchain-NTU-SG/academy-builder-starter), follow its workspace setup, then find the contract in `contracts/src/Registry.sol` and the screen in `src/App.tsx`. Run `npm run dev`, open the app, and change the heading in `src/App.tsx`. Save and check which part of the screen changed. The heading edit changes the interface while the Registry keeps its on-chain records.
+- **Researcher** (about 10 minutes). Consider three event observations from a fictional Registry. Account A set a record at 09:00 UTC, B set one at 09:10, and A cleared its record at 09:20. How many accounts interacted, and what additional evidence would you need to say how many currently have records?
+
+::: details Check your reasoning
+Two distinct accounts appear. To count current records, check current state or reconstruct it from a complete event history up to a specified block. Three observed events alone do not establish current state or the number of people involved.
+:::
+
 ## The arc
 
 ```mermaid

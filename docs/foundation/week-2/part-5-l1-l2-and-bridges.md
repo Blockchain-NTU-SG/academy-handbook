@@ -378,3 +378,11 @@ turns it into a tool you can point at anything.
 
 *Named networks are illustrative examples, not recommendations.*
 :::
+
+## Self-check
+
+A bridge relies on a small signer set. What risk remains even if both connected networks work correctly?
+
+::: details Answer
+The bridge can accept or issue messages under its own signer rules. Those rules and the signer set can fail independently of either network.
+:::

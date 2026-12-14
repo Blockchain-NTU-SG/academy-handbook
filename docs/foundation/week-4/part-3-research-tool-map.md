@@ -268,3 +268,11 @@ you to start doing.
 - [Etherscan](https://etherscan.io/) — Link, referenced only
 - [Snapshot](https://snapshot.org/) — Link, referenced only
 :::
+
+## Self-check
+
+An explorer and a dashboard report different activity totals. What would you align before comparing?
+
+::: details Answer
+Match chain, contract set, time window and the definition of an activity. Then check which records each source covers.
+:::

@@ -336,3 +336,11 @@ this material.
 *Named networks are illustrative examples, not recommendations. Performance
 figures are approximate and change; verify against primary sources.*
 :::
+
+## Self-check
+
+A chain advertises fast confirmations. What question would help you compare it for an irreversible payout?
+
+::: details Answer
+Ask when users treat the payout as final and what conditions could still undo it. A fast initial confirmation can have a different meaning.
+:::

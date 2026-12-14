@@ -237,3 +237,11 @@ Which brings the week back to [Week 0 Part 4](../../getting-started/safety.md).
 - [ethereum.org — Oracles](https://ethereum.org/developers/docs/oracles/) — Reuse (CC BY 4.0), adapted
 - [L2BEAT](https://l2beat.com/) — Link, referenced only
 :::
+
+## Self-check
+
+A protocol has an audit and an upgrade admin. What would you check before trusting the current deployment?
+
+::: details Answer
+Check the deployed version against the audit scope and inspect who can upgrade it and under what conditions.
+:::

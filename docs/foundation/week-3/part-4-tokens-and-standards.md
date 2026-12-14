@@ -309,3 +309,11 @@ which is a genuinely different position from being told about it.
 
 *Named tokens are illustrative examples, not recommendations.*
 :::
+
+## Self-check
+
+Two wallets hold the same contract-defined NFT identifier on different networks. What identifies each actual token?
+
+::: details Answer
+Use the chain, collection contract address and token ID together. The ID is local to its collection.
+:::

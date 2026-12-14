@@ -73,6 +73,8 @@ Nothing is installed. Remix runs entirely in a browser tab.
 
 ## Guided walkthrough
 
+Before spending test ETH, try the same compile, deploy and call sequence using **Remix VM** in the Deploy & Run environment selector. After deploying, expand the instance under **Deployed Contracts**. Read the initial state, call a function that changes it, then read it again and check what changed. When you continue on Sepolia, select the injected wallet environment and confirm the chain before signing.
+
 :::: steps
 1. **Open Remix**
 
@@ -281,6 +283,8 @@ Nothing is installed. Remix runs entirely in a browser tab.
 
 ## If something goes wrong
 
+See [Sepolia troubleshooting](../../getting-started/testnet-troubleshooting.md) for wallet connection, faucet and transaction problems.
+
 :::: collapse accordion
 - :+ "Gas estimation failed" or the deploy button does nothing
 
@@ -352,4 +356,12 @@ ETH. **That is the whole thing** — and it is exactly why
 - [ethereum.org — Deploy a smart contract](https://ethereum.org/developers/docs/smart-contracts/deploying/) — Reuse (CC BY 4.0), adapted
 - [Sepolia Etherscan](https://sepolia.etherscan.io/) — Link, referenced only
 - [Web3 Internship Handbook](https://web3intern.xyz/zh/smart-contract-development/) — Reuse (permission granted); Remix workspace visual adapted with permission
+:::
+
+## Self-check
+
+A contract works in Remix VM. What additional evidence would establish that it ran on Sepolia?
+
+::: details Answer
+A Sepolia deployment or interaction receipt linked to the matching address and chain. Remix VM runs in a separate simulated environment.
 :::

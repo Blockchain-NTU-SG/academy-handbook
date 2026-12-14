@@ -99,3 +99,6 @@ List every source used, with its label. This section is not optional — it feed
 
 - [Source name](url) — Reuse (licence), adapted
 - [Source name](url) — Link, reference only
+
+<!-- Optional Foundation self-check: one short scenario, then a collapsed
+answer that explains the reasoning. Keep it outside the assessed mission. -->

@@ -150,3 +150,11 @@ question, scope or definition of done.
 - [DefiLlama](https://defillama.com/) — Link, referenced only
 - [Messari Research](https://messari.io/research) — Link, referenced only
 :::
+
+## Self-check
+
+You want to understand why a dashboard count changed. What could each Deep Dive practise on the same question?
+
+::: details Answer
+A Builder can trace or implement how the interface counts records. A Researcher can define the population, check coverage and assess what the change supports.
+:::

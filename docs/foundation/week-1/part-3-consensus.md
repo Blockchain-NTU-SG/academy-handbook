@@ -292,3 +292,11 @@ security claim.**
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf) — Link, referenced only
 - [Solana documentation](https://solana.com/docs) · [CometBFT documentation](https://docs.cometbft.com/) · [Avalanche documentation](https://build.avax.network/docs) — Link, referenced for the Landscape examples
 :::
+
+## Self-check
+
+Two proposed blocks both follow the rules. Can checking validity alone tell you which becomes canonical?
+
+::: details Answer
+Both can pass validity checks. The consensus rules determine which accepted history nodes follow.
+:::
