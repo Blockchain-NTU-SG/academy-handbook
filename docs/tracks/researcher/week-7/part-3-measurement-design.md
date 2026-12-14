@@ -442,7 +442,7 @@ summarises. Read the evidence in this order: inspect the series, compare the
 mean, check whether the median moves in the same direction, measure the
 top-three share, then decide whether those views support the same story.
 
-In Calc, with CSV headers in row 1 and sorted dates, use:
+With CSV headers in row 1 and dates sorted, use these formulas in Calc, Excel or Google Sheets:
 
 | Quantity | First 30 (rows 2–31) | Last 30 (rows 62–91) |
 |---|---|---|
