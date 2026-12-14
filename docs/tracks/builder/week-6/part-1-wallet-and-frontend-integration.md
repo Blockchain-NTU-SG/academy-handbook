@@ -235,6 +235,16 @@ Two React tools appear throughout this Part:
   subscribing to wallet events. Return a clean-up function to stop listening
   when the page goes away.
 
+::: details Optional practice · Change a button's response
+In a scratch copy of `src/App.tsx`, try the small component above as the
+default export and open the running app. Click **Connect** and look for
+**Ready**. Change the handler to `setMessage('Checking')`, save, and click
+again. You should see **Checking**, and **Ready** should disappear.
+The paragraph displays the stored value, and the extra label appears only
+when that value is `Connected`. Restore your original app before starting
+the task. The example exercises React without requesting wallet access.
+:::
+
 ### Browser DevTools: where errors and requests appear
 
 Open the browser's developer tools by right-clicking the page and choosing
@@ -338,6 +348,11 @@ slow answer from updating the page after it has moved on.
 ::: tip Open the actual frontend
 For local Vite, open the URL printed by `npm run dev`. In a Codespaces preview, open port 5173 in a separate browser tab and keep the port private. Use the browser profile with your disposable wallet. If the wallet is unavailable on the forwarded site, run the same branch locally and use the local Vite URL. See [Sepolia troubleshooting](../../../getting-started/testnet-troubleshooting.md).
 :::
+
+If your own Registry deployment is still blocked, use the deployed address
+and ABI together from the [Starter recovery guide](https://github.com/Blockchain-NTU-SG/academy-builder-starter#resume-after-a-blocker).
+Confirm the account and chain before testing the app. If an earlier task needs
+evidence from your deployment, collect it separately once it is available.
 
 ## Hands-on task
 

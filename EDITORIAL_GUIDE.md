@@ -240,6 +240,14 @@ consensus, an address is not a person, and a contract's risk is not the same as
 the network's risk. Introduce a durable beginner model first, then keep useful
 nuance in the later Core, Landscape or Further Exploration layer.
 
+## Read the lesson aloud before review
+
+Read new teaching passages in context as if you were explaining the next
+action to a student. When a learner needs to try a command or change a value,
+tell them what they should see and explain what produced it. Use a small
+practice example that students can finish independently before the assessed
+task asks them to make a similar decision.
+
 ## Hands-on walkthroughs
 
 A guided walkthrough is for a learner who is actually performing an action. Each

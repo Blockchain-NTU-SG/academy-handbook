@@ -337,6 +337,24 @@ Why each part is there:
    the ABI in `shared/contract.ts`, so you write no decoding yourself.
 4. **`blockNumber` is a `bigint`.** Use `.toString()` when you render it.
 
+::: details Optional practice · Turn two observations into display rows
+Paste this example into the browser developer console on a blank tab. Each
+item has a room and a label. The list after `map` has one row for each input.
+
+```js
+const observations = [{ room: 2, label: 'Opened' }, { room: 3, label: 'Closed' }]
+console.log(observations.map(item => `Room ${item.room}: ${item.label}`))
+```
+
+Change `Closed` to `Reopened` and run it in a fresh console context by
+reloading the tab. The second row changes to `Room 3: Reopened`. The
+expression inside `map` sets the shape of each row. In the app you will use
+the same idea to decide which parts of an event a reader needs to see.
+:::
+
+You can practise turning supplied event data into rows while your wallet flow
+is blocked. The submission still needs the Registry event evidence below.
+
 ## Hands-on task
 
 Complete section **4. Events** in `src/App.tsx`, for the contract

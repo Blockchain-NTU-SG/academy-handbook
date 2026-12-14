@@ -23,7 +23,7 @@ Project Brief and receives feedback.
 
 ## Set up your workspace
 
-Start with the [Builder starter README](https://github.com/Blockchain-NTU-SG/academy-builder-starter#readme). Use its local workflow for macOS, Linux or Windows with WSL. The Codespaces workflow is a preview while the hosted wallet flow is being tested. If your project stalls, keep your branch and use the starter's recovery guidance. For live blockers, see [Sepolia troubleshooting](../../getting-started/testnet-troubleshooting.md).
+Start with the [Builder starter README](https://github.com/Blockchain-NTU-SG/academy-builder-starter#readme). Use its local workflow for macOS, Linux or Windows with WSL. The Codespaces workflow is a preview while the hosted wallet flow is being tested. If your project stalls, keep your branch and use the [Starter recovery guide](https://github.com/Blockchain-NTU-SG/academy-builder-starter#resume-after-a-blocker). For live blockers, see [Sepolia troubleshooting](../../getting-started/testnet-troubleshooting.md).
 
 ## Weeks
 

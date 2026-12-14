@@ -264,19 +264,11 @@ thank the author of a record, and authors withdraw what they have received.
 Never deploy it, and never send it real funds.==
 :::
 
-1. **Get the lab.** Commit and preserve your W5 work first. From your starter
-   repository, create your own working branch (replace `yourname`):
-
-   ```bash
-   git fetch origin
-   git switch -c w6-3-yourname origin/w6-3-security-lab
-   forge test --match-contract TipRegistryTest
-   ```
-
-   Keep fixes on your own branch; do not push them back to the shared
-   vulnerable `w6-3-security-lab` branch.
-
-   *All six tests pass.* That does not mean the contract is safe.
+1. **Get the lab.** Save your current learner work on its own branch, then
+   ask Builder support for the reviewed local checkout of the lab. The
+   historical branch belongs to the Academy's upstream repository. Your
+   personal fork may contain only the default branch. Keep this checkout
+   separate from any shared or deployed workspace.
 
 2. **Find one weakness.** Read `contracts/src/TipRegistry.sol` with the five
    questions. The contract has more than one weakness; you need one. Write two

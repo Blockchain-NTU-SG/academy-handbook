@@ -223,7 +223,7 @@ Repeat the same 10 ETH trade in a pool twice as deep: 200 ETH and 400,000
 USDC. The starting price is still 2,000 USDC per ETH.
 
 - K = 200 × 400,000 = 80,000,000
-- Effective input is still 9.97 ETH, so the ETH reserve becomes 209.97
+- Use 209.97 ETH in the payout calculation. The actual ETH reserve becomes 210 because the pool keeps the full input, including the fee.
 - New USDC reserve = 80,000,000 ÷ 209.97 = 381,006.81
 - USDC received = 400,000 − 381,006.81 = 18,993.19
 - Average execution price = 1,899.32 USDC per ETH, about **5.03%** below 2,000

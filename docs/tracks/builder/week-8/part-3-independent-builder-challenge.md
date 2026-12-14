@@ -165,6 +165,11 @@ through it. Do not redesign or re-document the Pages workflow, repeat the
 fresh-clone shipping proof, or create a second workflow when the W8P2 setup
 is unchanged.
 
+Start with whichever part of your challenge you can verify using the
+compatible Starter. Preserve unfinished W6 work on its own branch and
+submit the evidence for this challenge when the whole behaviour can be
+demonstrated.
+
 ## Hands-on task
 
 ### The spec: tip a record's author in USDC

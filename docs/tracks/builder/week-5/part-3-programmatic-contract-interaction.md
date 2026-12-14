@@ -302,6 +302,36 @@ should show **Success**, the `setRecord` call, and under **Logs** one
 `RecordUpdated` event with your address and the new value. That is the chain's
 own record of what happened, independent of your script.
 
+::: details Optional practice · Follow a request that fails
+Paste this into the browser developer console on a blank tab. It simulates
+a lookup, so you can see how the script reacts without contacting a network.
+
+```js
+async function lookup(available) {
+  if (!available) throw new Error('No result available')
+  return 'Room 2'
+}
+
+async function showResult() {
+  try {
+    console.log(await lookup(true))
+  } catch (error) {
+    console.log(error.message)
+  }
+}
+showResult()
+```
+
+It prints `Room 2`. Change `true` to `false` and run it again. The lookup
+throws an error and the `catch` block prints `No result available`.
+When a blockchain read fails, the same pattern lets your script explain
+what it could not retrieve.
+:::
+
+If you are waiting on a W5P2 fix or a faucet, use the published Registry in
+the [Starter recovery guide](https://github.com/Blockchain-NTU-SG/academy-builder-starter#resume-after-a-blocker)
+to practise the read. Return to your own deployment for the evidence below.
+
 ## Hands-on task
 
 Operate **your own** contract from a script.

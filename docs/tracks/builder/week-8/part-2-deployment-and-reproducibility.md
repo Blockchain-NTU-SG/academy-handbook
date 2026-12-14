@@ -362,6 +362,10 @@ run under the **Actions** tab, and the finished run prints the site's URL.
 Nothing failed, so the README matches reality. If a step had failed, the fix
 goes into the README or the project before you ship.
 
+Practise a static build and local preview with the compatible Starter while
+your W6 work is blocked. Return to your own implementation to demonstrate
+the deployment and reproducibility evidence for this Part.
+
 ## Hands-on task
 
 Ship the app you built across W5–W6, including anything you add to it in W8.

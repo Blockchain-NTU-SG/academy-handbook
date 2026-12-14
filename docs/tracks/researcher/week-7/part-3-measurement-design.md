@@ -130,7 +130,7 @@ python W7.3-free-public-data.py
 ```text
 Saved uniswap_ethereum_90days.csv: 90 dates, YYYY-MM-DD to YYYY-MM-DD (UTC)
 Saved W7.3-data-provenance.txt and W7.3-source-snapshot.json
-Open CSV in LibreOffice Calc to chart daily volume and compare the first, middle and last 30 days.
+Open the CSV in a spreadsheet to chart daily volume and compare the first, middle and last 30 days.
 ```
 
 The dates change with the retrieval date. You can open the CSV in another spreadsheet with equivalent charting and formula support. The run creates exactly three files:
@@ -500,7 +500,7 @@ access](https://www.allium.so/use-case/academia).
 
 ## Hands-on task
 
-Aim for 60–75 minutes total, including reading. Produce one reproducible
+Use 60–75 minutes as a provisional estimate for reading and required work. Set aside separate blocks for retrieving and checking the data, running the queries, and charting your result. Allow extra time if you need to set up Python or wait for a data provider. Produce one reproducible
 analysis, with one simple line chart as part of the analysis and no additional
 report:
 
@@ -508,8 +508,8 @@ report:
    coverage query and spot-check two dates, including one version-sum check.
 2. Write one `CASE WHEN` / `GROUP BY` query for the first, middle and last
    30 days, returning `COUNT`, `AVG` and `MEDIAN`.
-3. Plot all 90 daily observations in one line chart in Calc.
-4. Cross-check first/last means in Calc and calculate top-three share for
+3. Plot all 90 daily observations in one line chart using Calc, Excel or Google Sheets.
+4. In the same spreadsheet, cross-check the first and last means and calculate top-three share for
    those windows. Calculate the percentage change in mean and median; use
    percentage points when comparing concentration.
 5. State your interpretation rule, then give a **90-word finding**. Say what
