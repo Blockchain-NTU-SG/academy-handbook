@@ -338,18 +338,22 @@ Why each part is there:
 4. **`blockNumber` is a `bigint`.** Use `.toString()` when you render it.
 
 ::: details Optional practice · Turn two observations into display rows
-Paste this example into the browser developer console on a blank tab. Each
-item has a room and a label. The list after `map` has one row for each input.
+Open a blank browser tab and choose **Inspect** from the right-click menu.
+In **Console**, run the example below. The list contains two observations.
+Each has a room number and a label.
 
 ```js
 const observations = [{ room: 2, label: 'Opened' }, { room: 3, label: 'Closed' }]
 console.log(observations.map(item => `Room ${item.room}: ${item.label}`))
 ```
 
-Change `Closed` to `Reopened` and run it in a fresh console context by
-reloading the tab. The second row changes to `Room 3: Reopened`. The
-expression inside `map` sets the shape of each row. In the app you will use
-the same idea to decide which parts of an event a reader needs to see.
+`map` visits each observation in turn, passes it in as `item` and uses
+its room and label to make one string. The console shows the two strings
+in their original order. Reload the tab, change `Closed` to `Reopened`
+in the example, and run it again. The second row now reads
+`Room 3: Reopened`. When you display blockchain events later, you can use
+the same pattern to turn each event into a row with the information a reader
+needs, such as the account and what changed.
 :::
 
 You can practise turning supplied event data into rows while your wallet flow

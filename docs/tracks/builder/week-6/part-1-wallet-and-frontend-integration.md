@@ -183,15 +183,46 @@ user reloading.
 
 ### Just enough React
 
-React lets a page be described as small reusable **components**. In a `.tsx`
-file, JSX/TSX is the HTML-like structure returned by a component function.
+When a wallet connects, your page needs to remember the account and show it
+to the learner. A React **component** is a function that describes one part
+of a page. Its return value uses **JSX**, the HTML-like syntax you see in a
+`.tsx` file. If a component needs to remember a value between redraws, it
+can store that value in **state**. React's `useState` gives you the current
+value and a function to update it. Calling the update function redraws the
+component with the new value.
 
-This tiny example is not Web3 code:
+An **event handler** is a function you give React to run after an action,
+such as a button click. A handler can update state as a transaction moves
+from a wallet request to a pending transaction and then to a receipt.
+Use `useEffect` when the page needs to subscribe to something outside React,
+such as the wallet reporting a different account. Return a cleanup function
+from the effect to stop listening when you no longer need the subscription.
+
+::: details Optional practice · Change a button's response
+Give this example its own page so you can practise without editing your
+app. Use the same folder that contains `package.json`. Create
+`connection-practice.html` there. The page points Vite to a new file under
+`src`, and the element named `practice` tells React where to draw the example.
+
+```html
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <title>Connection practice</title>
+  <div id="practice"></div>
+  <script type="module" src="/src/ConnectionPractice.tsx"></script>
+</html>
+```
+
+Create `src/ConnectionPractice.tsx` and paste in this code. The default
+export is the component this file makes available for another file to import.
+The final line starts the example on the practice page.
 
 ```tsx
 import { useState } from 'react'
+import { createRoot } from 'react-dom/client'
 
-function ConnectionLabel() {
+export default function ConnectionPractice() {
   const [message, setMessage] = useState('Not connected')
 
   return (
@@ -202,47 +233,20 @@ function ConnectionLabel() {
     </>
   )
 }
+
+createRoot(document.getElementById('practice')!).render(<ConnectionPractice />)
 ```
 
-- **State** (`message`) is a value the page remembers. Updating it redraws the
-  component.
-- An **event handler** (`onClick`) runs after a user action.
-- **Conditional rendering** (`condition && ...`) shows an element only when its
-  condition is true.
-- An **effect** (`useEffect`) runs code after the page draws, often to load data
-  or subscribe to wallet changes. Return a cleanup function to stop listening
-  when the component goes away.
-- An array's `.map()` can turn each item into a row of JSX. You may see it
-  when a page needs to display a list.
+Run `npm run dev` if Vite is stopped. On the same local or private forwarded
+site as your app, open `/connection-practice.html`. The page starts at
+**Not connected**. Click **Connect** to see **Connected** and **Ready**.
+The button changes a practice label without opening a wallet.
 
-The mental model is:
-
-```text
-user action → event handler runs → state changes → React redraws the relevant UI
-```
-
-For a contract write, that becomes:
-
-```text
-wallet request → pending state → receipt → success/error state → UI redraw
-```
-
-Two React tools appear throughout this Part:
-
-- `useState` holds a value the page shows, such as the account or the current
-  stage. Changing it redraws the page.
-- `useEffect` runs code after the page draws, such as loading data or
-  subscribing to wallet events. Return a clean-up function to stop listening
-  when the page goes away.
-
-::: details Optional practice · Change a button's response
-In a scratch copy of `src/App.tsx`, try the small component above as the
-default export and open the running app. Click **Connect** and look for
-**Ready**. Change the handler to `setMessage('Checking')`, save, and click
-again. You should see **Checking**, and **Ready** should disappear.
-The paragraph displays the stored value, and the extra label appears only
-when that value is `Connected`. Restore your original app before starting
-the task. The example exercises React without requesting wallet access.
+Change the handler to `setMessage('Checking')`, save the file, and reload
+the page. After you click **Connect**, the paragraph now shows **Checking**.
+The **Ready** label only appears when the stored message equals
+`Connected`. Delete the two practice files when you finish. Your original
+app is still available at the same URL it used before.
 :::
 
 ### Browser DevTools: where errors and requests appear

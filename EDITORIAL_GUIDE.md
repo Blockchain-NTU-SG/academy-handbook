@@ -242,11 +242,22 @@ nuance in the later Core, Landscape or Further Exploration layer.
 
 ## Read the lesson aloud before review
 
-Read new teaching passages in context as if you were explaining the next
-action to a student. When a learner needs to try a command or change a value,
-tell them what they should see and explain what produced it. Use a small
-practice example that students can finish independently before the assessed
-task asks them to make a similar decision.
+Read new teaching passages alongside the surrounding lesson. Start with
+what a learner can already recognise, then introduce the unfamiliar term
+through a concrete example. Assume a Foundation learner may be meeting
+programming, finance and Web3 vocabulary for the first time.
+
+Explain relationships in connected prose and use the voice and spelling of
+the surrounding lesson. Use a list for steps or items, a table for genuine
+comparison, and symbols or diagrams when they help the learner see a
+relationship. If the passage sounds like disconnected prompts or follows
+the same rhetorical pattern as the preceding passage, read it aloud and
+rewrite the explanation as you would give it to a student.
+
+For a new command or edit, name the file or screen, say what the learner
+should see, and explain what produces that result when it matters. Small
+optional examples should give students a way to try the idea independently
+before they need it in an assessed task.
 
 ## Hands-on walkthroughs
 

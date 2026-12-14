@@ -303,8 +303,15 @@ should show **Success**, the `setRecord` call, and under **Logs** one
 own record of what happened, independent of your script.
 
 ::: details Optional practice · Follow a request that fails
-Paste this into the browser developer console on a blank tab. It simulates
-a lookup, so you can see how the script reacts without contacting a network.
+Open a blank browser tab, right-click the page, choose **Inspect**, and
+select the **Console** tab. Type or paste this practice code at the prompt
+and press Enter. It uses a simulated lookup.
+
+An `async` function gives its caller a promise, which represents a result
+that may take time to arrive. Inside `showResult`, `await` waits for that
+promise to settle before the function continues. That lets the message
+show the lookup result when it is available. If the lookup fails,
+`await` raises the error so the `catch` block can show what happened.
 
 ```js
 async function lookup(available) {
@@ -322,7 +329,7 @@ async function showResult() {
 showResult()
 ```
 
-It prints `Room 2`. Change `true` to `false` and run it again. The lookup
+It prints `Room 2`. Change `lookup(true)` to `lookup(false)` and run the example again. The lookup
 throws an error and the `catch` block prints `No result available`.
 When a blockchain read fails, the same pattern lets your script explain
 what it could not retrieve.
