@@ -24,6 +24,8 @@ applies the research capability developed in the Deep Dive. The application
 domain, research question and project idea can evolve through W5–W8; W9 is when
 the learner scopes a realistic Project Brief and receives feedback.
 
+For reusable system, evidence and measurement tables, see [Researcher working notes](./working-notes.md).
+
 ## Weeks
 
 - [Week 5 · Deconstruct Blockchain Systems](./week-5/)

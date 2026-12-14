@@ -250,21 +250,22 @@ Part. They become useful when contracts call other contracts.
 
 ## Hands-on task
 
-The lab is on the `w6-2-broken-dapp` branch of your starter repository. This
+The W7P2 lab is on the upstream starter branch `w6-2-broken-dapp`. This
 existing branch name is kept for starter compatibility. It is
 a finished version of the Registry app, with a wallet connection, your record,
 a form to update it and an activity list, and it has been broken in several
 places.
 
 1. **Get the lab and run it.** Commit and preserve your existing W5 work
-   first. Create your own working branch from the shared remote lab branch
+   first. Create your own working branch from the upstream lab branch
    (replace `yourname` with your identifier). Run these commands from the
    starter repository root in Bash, zsh or WSL. If `.env` already exists,
    keep it and add only any missing lab settings rather than overwriting it:
 
    ```bash
-   git fetch origin
-   git switch -c w6-2-yourname origin/w6-2-broken-dapp
+   git fetch https://github.com/Blockchain-NTU-SG/academy-builder-starter.git w6-2-broken-dapp
+   git switch -c w7p2-yourname FETCH_HEAD
+   git submodule update --init --recursive
    npm ci
    if [ ! -f .env ]; then cp .env.example .env; fi
    npm run dev

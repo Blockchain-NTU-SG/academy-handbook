@@ -335,6 +335,10 @@ The page did not go blank or freeze. Every network call can fail, so every
 section that loads data needs all three states. The `cancelled` flag stops a
 slow answer from updating the page after it has moved on.
 
+::: tip Open the actual frontend
+For local Vite, open the URL printed by `npm run dev`. In a Codespaces preview, open port 5173 in a separate browser tab and keep the port private. Use the browser profile with your disposable wallet. If the wallet is unavailable on the forwarded site, run the same branch locally and use the local Vite URL. See [Sepolia troubleshooting](../../../getting-started/testnet-troubleshooting.md).
+:::
+
 ## Hands-on task
 
 Finish the starter frontend against your own contract from Part 3

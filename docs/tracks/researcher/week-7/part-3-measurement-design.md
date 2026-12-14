@@ -72,6 +72,8 @@ analysis. Here that includes the endpoint, retrieval time, chain, date range,
 and how the data was combined or summarised. Without those details, another
 researcher cannot reproduce or challenge the number.
 
+Keep the workflow in three stages. First obtain the CSV, snapshot and provenance together. Then run the SQL in DuckDB Web Shell. Finally chart the CSV and check the SQL result in a spreadsheet you already have, such as Calc, Excel or Google Sheets. Keep dates in UTC and verify that volume is numeric after import. Retain your SQL and record the source, chain, dates, unit and limitations beside your chart.
+
 ### Retrieve once; preserve the source
 
 The Python file below is a **provided retrieval utility, not a coding
@@ -131,7 +133,7 @@ Saved W7.3-data-provenance.txt and W7.3-source-snapshot.json
 Open CSV in LibreOffice Calc to chart daily volume and compare the first and last 30 days.
 ```
 
-The dates change with the retrieval date. The run creates exactly three files:
+The dates change with the retrieval date. You can open the CSV in another spreadsheet with equivalent charting and formula support. The run creates exactly three files:
 the CSV, provenance text and source snapshot. The CSV should contain 90
 complete dates. If an error appears instead, keep the message and report it;
 do not replace missing values with guesses.

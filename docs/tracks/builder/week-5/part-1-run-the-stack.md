@@ -38,7 +38,7 @@ deployed and called a contract inside Remix. Remix did a lot for you: it held
 the code, compiled it, picked a network and showed you buttons.
 
 **No programming background beyond Foundation is assumed.** From now on you
-will work with code in a folder on your laptop, tools in a terminal and scripts
+will work with code in a workspace folder, tools in a terminal and scripts
 that talk to the chain. This Part introduces those tools and shows how their
 pieces connect; you do not need to arrive comfortable with a terminal or
 JavaScript.
@@ -78,9 +78,9 @@ additional time. It is one-time environment setup, not required task work.
 
 | Tool or file | What it does here |
 |---|---|
-| **Terminal** | Runs text commands inside a current folder on your laptop. A command is what you type; output is what the tool prints back. |
+| **Terminal** | Runs text commands inside a current folder in your workspace. A command is what you type; output is what the tool prints back. |
 | **Git** | Tracks project changes and shares them through GitHub. The Git CLI is its terminal-based form. |
-| **Node.js** | Runs JavaScript and TypeScript tools on your laptop. |
+| **Node.js** | Runs JavaScript and TypeScript tools on your workspace. |
 | **npm** | Installs JavaScript packages and runs project shortcuts. |
 | **`package.json`** | Lists project packages and the shortcuts available through `npm run`. |
 | **TypeScript** | JavaScript with optional type labels that help tools catch mistakes. |
@@ -118,7 +118,7 @@ Git:
 
 | Command | Meaning |
 |---|---|
-| `git clone --recurse-submodules <url>` | Copy the project and its test-library submodule to your laptop. |
+| `git clone --recurse-submodules <url>` | Copy the project and its test-library submodule to your workspace. |
 | `git status` | Show which files changed. |
 | `git switch -c <name>` | Create and move to your own branch. |
 | `git fetch` | Download the latest remote history without merging it into your branch. |
@@ -176,11 +176,15 @@ is the project you use for all of Week 5 and Week 6.
 | `npm run compile` | `forge build`, then exports the ABI into `shared/contract.ts` |
 | `forge test` | Runs the Solidity tests on a local, throwaway chain. No Sepolia, no gas |
 | `npm run read` | Runs `scripts/read.ts` against Sepolia |
-| `npm run dev` | Starts the frontend on your laptop |
+| `npm run dev` | Starts the frontend in your workspace |
 
 Open `package.json` and find the `"scripts"` section. Every `npm run x` is a
 shortcut for the command written next to `x`. When something breaks, that is
 the first place to look.
+
+::: details Try reading terminal output
+Run `node -e "const chain = 'Sepolia'; console.log(chain)"` in the terminal. It prints `Sepolia`. Change the text between the single quotes to `Practice` and rerun. The output changes because `console.log` prints the value stored in `chain`. This example needs no wallet or RPC.
+:::
 
 ### Settings live in `.env`
 
@@ -241,7 +245,7 @@ then run and verify the result.
 
 ### Worked example: trace `npm run read`
 
-Run it first, from the repository root, after `cp .env.example .env`:
+Run it first, from the repository root, after creating `.env` using the starter README:
 
 ```bash
 npm run read
@@ -319,8 +323,11 @@ answer printed.
 
 ## Hands-on task
 
-1. **Run the stack.** Clone the starter (follow its README), then run
-   `npm run compile`, `forge test` and `npm run read`.
+1. **Run the stack.** Open your personal workspace using the starter README.
+   Run `npm run doctor` when the starter includes it. Then run
+   `npm run compile`, `forge test` and `npm run read` from the repository root.
+   If only the live read fails, use [Sepolia troubleshooting](../../../getting-started/testnet-troubleshooting.md)
+   and keep your local compile and test results while you retry.
 2. **Read one more value.** Add one line to `scripts/read.ts` that prints a
    new piece of live Sepolia data, for example the latest block number or the
    owner's ETH balance. Use a function from the viem public client. Run it
