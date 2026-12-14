@@ -172,9 +172,12 @@ fixture uses no wallet, public RPC or deployment.
    that checks only for a revert and unchanged state may already pass.
 3. **Implement the editing rule.** Change `updateNotice` so it checks the
    caller and lets the editor store the new notice. Keep the public reads
-   working. Run `npm run lab:security` and then `forge test`. The editing
-   and rejection checks, the original read test and the Starter's Registry
-   tests should all pass.
+   working. The starting function marks itself `pure` because it does
+   not read or write state. Remove that marker when you make the function
+   update the stored notice, and give the incoming string a name so the
+   function can use it. Run `npm run lab:security` and then `forge test`.
+   The editing and rejection checks, the original read test and the
+   Starter's Registry tests should all pass.
 4. **Explain what the tests establish.** Name who can read and who can
    edit. Explain why testing both callers matters and give one limit of
    your change. For example, the fixture has a fixed editor and does not
