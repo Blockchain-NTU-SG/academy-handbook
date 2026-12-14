@@ -404,7 +404,7 @@ reasonable way to see whether the conclusion still holds. Mean, median and
 top-three concentration all summarise this same volume series. If only the
 mean rises because of a few spike days, the headline may need to be narrower.
 
-Open the CSV in Calc. The header row should show `day_utc` in column A and
+Open the CSV in your spreadsheet. The header row should show `day_utc` in column A and
 `volume_usd` in column B, with the first data row in row 2. If the import dialog
 appears, keep the comma delimiter so the two fields load into separate columns.
 Put the required formulas in empty cells or a small separate calculation area.
