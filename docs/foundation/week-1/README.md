@@ -32,6 +32,12 @@ on a test network and being able to explain what happened.
 
 **Anchor Mission:** [Week 1 mission](./anchor-mission.md) · 100 points
 
+## Essential learning path
+
+Protect a disposable wallet and follow one transaction from confirmation to its Sepolia explorer receipt.
+
+Use the wallet and transaction walkthroughs, then complete the Anchor Mission. Use Landscape to recognise the wider asset map.
+
 ## The arc
 
 Each part answers the question the previous one leaves open.

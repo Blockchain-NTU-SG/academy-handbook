@@ -279,3 +279,11 @@ over.
 - [ethereum.org — Smart contract security](https://ethereum.org/developers/docs/smart-contracts/security/) — Reuse (CC BY 4.0), adapted
 - [GitHub Docs — About READMEs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) — Reuse (CC BY 4.0), adapted
 :::
+
+## Self-check
+
+An AI tool suggests an unfamiliar command that writes to a contract. What would you verify before using it?
+
+::: details Answer
+Look up what the command does before running it. Check that it names the Sepolia network and the contract address you expect, then identify which function it calls and what should change. Try it in a simulated environment first if you can observe the same behaviour there.
+:::

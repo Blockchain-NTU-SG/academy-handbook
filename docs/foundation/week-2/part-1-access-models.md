@@ -204,3 +204,11 @@ revolutionise shipping."
 - [ethereum.org — Nodes and clients](https://ethereum.org/developers/docs/nodes-and-clients/) — Reuse (CC BY 4.0), adapted
 - [Web3 Internship Handbook](https://web3intern.xyz/zh/blockchain-basic/) — Reuse (permission granted); public, consortium and private chain visual adapted with permission
 :::
+
+## Self-check
+
+Everyone can read a ledger, but only approved operators can confirm updates. Which access rules differ?
+
+::: details Answer
+Read access is public. Confirming updates is permissioned. Check each role separately.
+:::

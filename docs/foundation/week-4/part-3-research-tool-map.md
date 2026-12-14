@@ -268,3 +268,11 @@ you to start doing.
 - [Etherscan](https://etherscan.io/) — Link, referenced only
 - [Snapshot](https://snapshot.org/) — Link, referenced only
 :::
+
+## Self-check
+
+An explorer and a dashboard report different activity totals. What would you align before comparing?
+
+::: details Answer
+One dashboard might count activity across several chains while the explorer only shows Ethereum. Both totals can be correct. Before comparing them, check which chains, contracts and dates each source includes, and whether they count the same action. A single transaction can contain several swaps.
+:::

@@ -372,3 +372,11 @@ you to do.
 
 *Named organisations are illustrative examples, not recommendations.*
 :::
+
+## Self-check
+
+A company builds a popular frontend for a protocol. What evidence would show it can change the deployed contract?
+
+::: details Answer
+Look up who can change the deployed contract. For an upgradeable contract, the upgrade permissions might name a multisig run by the company or a separate governance body. A company can update what appears on its website even when another organisation controls the contract.
+:::

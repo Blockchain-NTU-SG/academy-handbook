@@ -292,3 +292,11 @@ security claim.**
 - [Bitcoin whitepaper](https://bitcoin.org/bitcoin.pdf) — Link, referenced only
 - [Solana documentation](https://solana.com/docs) · [CometBFT documentation](https://docs.cometbft.com/) · [Avalanche documentation](https://build.avax.network/docs) — Link, referenced for the Landscape examples
 :::
+
+## Self-check
+
+Two proposed blocks both follow the rules. Can checking validity alone tell you which becomes canonical?
+
+::: details Answer
+Both blocks can follow the transaction rules. If they propose different histories, a node still needs a way to choose which history to extend. The network's consensus rules guide that choice.
+:::

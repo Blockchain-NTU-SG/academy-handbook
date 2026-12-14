@@ -230,3 +230,11 @@ what this week was for.
 
 *Named products are illustrative, not recommendations. Nothing here is financial advice.*
 :::
+
+## Self-check
+
+A site says “connected” immediately after you choose an account. Has a token transfer occurred?
+
+::: details Answer
+Connecting shares the selected address with the site. Look for a signed transfer or on-chain evidence before concluding assets moved.
+:::

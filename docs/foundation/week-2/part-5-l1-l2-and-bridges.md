@@ -378,3 +378,11 @@ turns it into a tool you can point at anything.
 
 *Named networks are illustrative examples, not recommendations.*
 :::
+
+## Self-check
+
+A bridge relies on a small signer set. What risk remains even if both connected networks work correctly?
+
+::: details Answer
+Imagine the bridge releases funds on the destination chain when enough of its signers approve a message. If those signers approve a deposit that never happened, the destination chain can still process that release according to its rules. Both chains keep working. The bridge has relied on an incorrect confirmation.
+:::

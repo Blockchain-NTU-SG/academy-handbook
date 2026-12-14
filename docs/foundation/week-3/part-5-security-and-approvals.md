@@ -230,3 +230,11 @@ the amount, the submission path and how long the permission lasts.
 - [SWC Registry](https://swcregistry.io/) — Link, referenced only
 - [Revoke.cash](https://revoke.cash/) — Link, referenced only
 :::
+
+## Self-check
+
+You approve a spender for 10 tokens and your balance stays the same. What changed?
+
+::: details Answer
+The spender gained permission to transfer up to the allowance under the token’s rules. The transfer and balance change are separate actions.
+:::

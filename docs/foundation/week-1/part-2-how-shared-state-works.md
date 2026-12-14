@@ -249,3 +249,11 @@ assumptions.
 - [ethereum.org — Intro to Ethereum](https://ethereum.org/developers/docs/intro-to-ethereum/) — Reuse (CC BY 4.0), adapted
 - [Web3 Internship Handbook](https://github.com/ethpanda-org/Web3-Internship-Handbook) — Reuse (permission granted, LXDAO); block-structure and block-to-blockchain visuals adapted from its blockchain basics materials
 :::
+
+## Self-check
+
+Two nodes start with the same balance and receive two valid payments that together exceed it. Why does order matter?
+
+::: details Answer
+The first payment can spend the available balance. Applying the other first could produce a different recipient balance, so the nodes need the same accepted order.
+:::

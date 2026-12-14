@@ -263,3 +263,11 @@ permission that outlives the swap.
 - [ethereum.org — Events and logs](https://ethereum.org/developers/docs/smart-contracts/anatomy/#events-and-logs) — Reuse (CC BY 4.0), adapted
 - [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559) — Reuse (CC0), referenced
 :::
+
+## Self-check
+
+Two transactions use the same gas. Why might one pay a higher fee?
+
+::: details Answer
+Gas measures how much work a transaction used. The fee also depends on what the sender paid per unit of gas. If the two transactions use the same amount of gas, the one with the higher price per unit costs more.
+:::
