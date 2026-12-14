@@ -17,62 +17,33 @@ sources:
   - name: "OpenZeppelin Contracts — Ownable"
     url: "https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable"
     label: "Link"
-  - name: "Foundry Book — deal cheatcode"
-    url: "https://getfoundry.sh/reference/cheatcodes/deal"
+  - name: "Foundry Book — prank cheatcode"
+    url: "https://getfoundry.sh/reference/cheatcodes/prank"
     label: "Link"
   - name: "Blockchain@NTU Academy Builder starter"
     url: "https://github.com/Blockchain-NTU-SG/academy-builder-starter"
     label: "Reuse"
 ---
 
-<!--
-Author note: the lab contract lives on the
-w6-3-security-lab branch of the Builder starter repository. This existing
-branch name is kept for starter compatibility; this is Academy W7P3. It
-contains more than one planted weakness; learners only need to find, reproduce and fix one.
-Do not list the weaknesses on this page. The model answer and reviewer notes
-are kept outside the public handbook.
--->
-
 # Week 7 · Part 3 — Security engineering
 
-> **Core question — my tests pass, so how do I find what they never checked,
-> and make sure it cannot come back?**
+Imagine your club posts its next meeting time on a noticeboard. Anyone
+should be able to read the notice. Only the designated editor should be
+able to change it. If an ordinary reader tries to change the time, the
+notice should stay as it was.
 
-In [Part 1](./part-1-testing-contract-behaviour.md) you proved the behaviour
-you wrote tests for. An attacker does not care about those. They look for the
-behaviour nobody thought to test.
-
-In [Week 3 Part 5](../../../foundation/week-3/part-5-security-and-approvals.md)
-you learned to be careful about what you approve. This Part moves to the
-developer's side: finding a weakness in code, proving it is real, fixing it,
-and leaving a test behind so it stays fixed.
-
-::: tip Picture a house inspection
-Your passing tests are like checking that the front door locks. A burglar
-tries the back window. A security review walks around the whole house and asks
-"how else could someone get in?"
-
-Where the picture stops: a house has a few doors and windows. A contract has
-every function, every caller and every other contract it talks to. You will
-not check everything, so you learn which questions catch the most.
-:::
+This is an **access control** rule. In [Part 1](./part-1-testing-contract-behaviour.md)
+you tested how a function behaves. Here you will also vary who calls it.
+Write tests that distinguish a permitted change from one that should be
+rejected, then make the contract enforce that distinction.
 
 ## The hard skill
 
-**Find a weakness in a contract, reproduce it with a test, patch it, and keep
-the test as a regression check.**
-
-After this Part you can:
-
-- read a contract function by function with a short list of security questions;
-- recognise access-control failures and unsafe external calls;
-- turn a suspected weakness into a test that fails because of it;
-- patch the weakness and show the same test now passes.
-
-This Part does not make you a smart-contract auditor. Professional audits use
-specialised tools and experience far beyond one lesson. The aim is that you
-stop shipping the most common mistakes yourself.
+**Turn a security property into a test you can run again after a change.**
+You will read the starting implementation, observe where it falls short of
+the expected behaviour, then make a focused change and check the rest of
+the tests. The same approach helps when you review approvals, admin
+permissions or calls to other contracts.
 
 ## Core / reference material
 
@@ -147,96 +118,20 @@ that reverts when `msg.sender != owner` is a guarantee. Reviewers trust the
 second, not the first. The same goes for "users will only send small amounts"
 or "nobody will call this from a contract".
 
-### Reproducing a weakness in Foundry
+### Checking permitted and rejected behaviour in Foundry
 
-You already have everything you need from Part 1. A reproduction is a test
-that describes the **safe** behaviour, so it fails while the weakness exists:
+A security test should describe the rule you want the contract to enforce.
+For example, suppose a membership form accepts names up to 40 characters.
+Test that a 40-character name is stored and a 41-character name is rejected.
+Check that the rejected attempt leaves the previous name intact. A function
+that rejects every name would pass the second test alone.
 
-- For an access-control weakness: `vm.prank` an outsider, then
-  `vm.expectRevert(...)` the error the contract should give.
-- For a weakness involving ETH: use `vm.deal(addr, amount)` to give accounts
-  test ETH, then check balances afterwards.
-- For reentrancy: write a small attacker contract inside your test file. Its
-  **`receive()` function** is a special Solidity function that can run when a
-  contract receives ETH without calldata. That is where a callback would
-  happen in this local test.
-
-Once the patch is in, the same test passes. You keep it as a **regression
-test**: a test kept after fixing a bug so the same bug cannot silently return
-later.
-
-### Worked example
-
-Suppose a teammate adds an owner-only moderation function to the starter's
-`Registry`, so the owner can write a record on someone's behalf:
-
-```solidity title="contracts/src/Registry.sol (teammate's addition)"
-/// @notice Owner-only moderation: write a record on someone's behalf.
-function setRecordFor(address account, string calldata value) external {
-    if (bytes(value).length == 0) revert EmptyRecord();
-    if (bytes(value).length > 140) revert RecordTooLong();
-    records[account] = value;
-    emit RecordUpdated(account, value);
-}
-```
-
-**Find.** Question 1, "who can call this?" The comment says owner-only, but no
-line checks the caller. Anyone can overwrite anyone's record.
-
-**Reproduce.** Write a test that describes the safe behaviour:
-
-```solidity title="contracts/test/SetRecordFor.t.sol"
-// SPDX-License-Identifier: MIT
-pragma solidity 0.8.28;
-
-import {Test} from "forge-std/Test.sol";
-import {Registry} from "../src/Registry.sol";
-
-contract SetRecordForTest is Test {
-    Registry registry;
-    address alice = makeAddr("alice");
-    address bob = makeAddr("bob");
-
-    function setUp() public { registry = new Registry(); }
-
-    function test_RevertWhen_NonOwnerWritesForSomeoneElse() public {
-        vm.expectRevert(Registry.NotOwner.selector);
-        vm.prank(alice);
-        registry.setRecordFor(bob, "not really bob");
-
-        assertEq(registry.records(bob), "");
-    }
-}
-```
-
-*Run it and it fails, which proves the weakness is real:*
-
-```text
-Ran 1 test for contracts/test/SetRecordFor.t.sol:SetRecordForTest
-[FAIL: next call did not revert as expected] test_RevertWhen_NonOwnerWritesForSomeoneElse() (gas: 38000)
-Suite result: FAILED. 0 passed; 1 failed; 0 skipped
-```
-
-**Fix.** Add the check the comment promised, as the first line:
-
-```solidity
-function setRecordFor(address account, string calldata value) external {
-    if (msg.sender != owner) revert NotOwner();
-    // ...rest unchanged
-}
-```
-
-**Regression.** Run `forge test` again. The same test now passes, and the
-starter's six still pass:
-
-```text
-Ran 1 test for contracts/test/SetRecordFor.t.sol:SetRecordForTest
-[PASS] test_RevertWhen_NonOwnerWritesForSomeoneElse() (gas: 18113)
-Suite result: ok. 1 passed; 0 failed; 0 skipped
-```
-
-That is the whole loop: **find, reproduce, fix, keep the test.** You did not
-need to deploy anything or spend any test ETH.
+For a caller rule, use Foundry's `vm.prank` to make the next contract call
+come from the address named in your test. If the call should be rejected,
+use `vm.expectRevert` to let Foundry know you expect the call to stop without
+applying its changes. Read the record afterwards to confirm the result.
+Keep these tests after the change so a later edit that breaks the rule can
+be caught. Tests kept for that purpose are called **regression tests**.
 
 ::: details Landscape — tools and libraries you will hear about
 - **Static analysers** such as [Slither](https://github.com/crytic/slither)
@@ -254,89 +149,63 @@ need to deploy anything or spend any test ETH.
 
 ## Hands-on task
 
-The lab is on the `w6-3-security-lab` branch of your starter repository. This
-existing branch name is kept for starter compatibility. It adds `TipRegistry`:
-the Registry, plus tipping. Anyone can send test ETH to
-thank the author of a record, and authors withdraw what they have received.
+The Starter includes a local notice registry for this exercise. The opening
+notice says **Meet at 6**, and everyone can read it. Editing starts disabled
+for every caller. Your change should allow the designated editor to change
+the notice while keeping everyone else's attempts from changing it. The
+fixture uses no wallet, public RPC or deployment.
 
-::: danger Local tests only
-==`TipRegistry` is deliberately unsafe. Run it only in local Foundry tests.
-Never deploy it, and never send it real funds.==
-:::
-
-1. **Get the lab.** Save your current learner work on its own branch, then
-   ask Builder support for the reviewed local checkout of the lab. The
-   historical branch belongs to the Academy's upstream repository. Your
-   personal fork may contain only the default branch. Keep this checkout
-   separate from any shared or deployed workspace.
-
-2. **Find one weakness.** Read `contracts/src/TipRegistry.sol` with the five
-   questions. The contract has more than one weakness; you need one. Write two
-   or three sentences: what the weakness is, who could exploit it, and what
-   they would gain or break.
-3. **Reproduce it.** Add a test in `contracts/test/` that fails because of the
-   weakness. Run it and keep the failing output.
-4. **Fix it.** Change `TipRegistry.sol` so the weakness is gone, with the
-   smallest change that does the job.
-5. **Prove the fix.** Run `forge test`. Your new test must pass, and every
-   test that passed before your change (the six `TipRegistry` tests and the
-   starter's six `Registry` tests) must still pass.
-
-::: details Hint: a test that needs to receive ETH
-If your weakness involves sending ETH, your test may need its own small
-contract that can receive it:
-
-```solidity
-contract Attacker {
-    // keep a reference to the target contract here
-
-    receive() external payable {
-        // this runs every time the contract is sent ETH:
-        // what could it call from here?
-    }
-}
-```
-
-Give accounts test ETH with `vm.deal(addr, 10 ether)`, and check
-`address(...).balance` before and after.
-:::
-
-**Out of scope:** running audit tools, fixing every weakness in the contract,
-gas optimisation, and deploying anything.
-
-::: tip Use AI as a pair, not a replacement
-An AI assistant can suggest likely weaknesses. Do not submit one you cannot
-reproduce. The failing test is your evidence that the weakness is real, and
-the passing test is your evidence that the fix works.
-:::
+1. **Run the baseline.** Open the [Starter's W7P3 instructions](https://github.com/Blockchain-NTU-SG/academy-builder-starter#open-the-w7p3-defensive-security-lab)
+   and use a fresh clone so your existing Builder work stays in its own
+   folder. Run `npm run lab:security`. You should see one test pass. It
+   checks that a reader can see the opening notice and that the editor is
+   recorded. Open `contracts/src/NoticeRegistry.sol` and find
+   `updateNotice`. It currently stops with `UpdatesDisabled`, even when
+   called by the editor.
+2. **Write the checks.** Add tests in
+   `contracts/test/NoticeRegistry.t.sol` using the editor and reader
+   accounts already set up there. Check that the editor can change the
+   notice to **Meet at 7** and read it back. In a separate test, check that
+   the reader's attempt is rejected and the opening notice stays the same.
+   Run `npm run lab:security` again and save the output. The editor test
+   should fail on the existing disabled implementation. A reader test
+   that checks only for a revert and unchanged state may already pass.
+3. **Implement the editing rule.** Change `updateNotice` so it checks the
+   caller and lets the editor store the new notice. Keep the public reads
+   working. Run `npm run lab:security` and then `forge test`. The editing
+   and rejection checks, the original read test and the Starter's Registry
+   tests should all pass.
+4. **Explain what the tests establish.** Name who can read and who can
+   edit. Explain why testing both callers matters and give one limit of
+   your change. For example, the fixture has a fixed editor and does not
+   cover what happens if the club needs to replace that person.
 
 ## Evidence required
 
-- Two or three sentences describing the weakness: what it is, who could
-  exploit it and what they would gain or break.
-- Your test file, and the `forge test` output showing it **failing** before
-  the fix.
-- Your patch (the diff, or a link to the commit).
-- The `forge test` output showing every test **passing** after the fix.
+In the same W7P3 submission, include your tests and the focused change to
+the fixture, either as a diff or a commit link. Show the editor test failing
+before your change and the complete `forge test` result afterwards. Include
+your short explanation of the rule, what the tests demonstrate and one limit.
 
 ## Completion and revision
 
-This Part is worth **100 points** in the Academy progression. Academy participants submit it for a binary **Complete** or **Revise** review against the criteria above. Independent readers may use those criteria as a self-check; formal points are tracked through organised Academy participation. There is no partial-score rubric.
+This Part is worth **100 points**. Mark **Complete** when the learner can
+explain the caller rule and their evidence shows that the editor can
+change the notice, a reader's attempt is rejected without changing it, and
+the original tests pass. Use **Revise** for a material gap, such as a test
+that only checks that every call fails. Independent readers can use the
+same criteria to check their work. Cohort participants submit through WCB.
 
 ::: details Further exploration — optional, not assessed
-- Find and fix a second weakness in `TipRegistry`, with its own regression
-  test.
-- Replace your hand-written fix with OpenZeppelin's `ReentrancyGuard` or
-  `Ownable`, and check your regression test still passes.
-- Read the
-  [Solidity security considerations](https://docs.soliditylang.org/en/latest/security-considerations.html),
-  which cover reentrancy and checks-effects-interactions in more depth.
+Read the [Solidity security considerations](https://docs.soliditylang.org/en/latest/security-considerations.html)
+to see how the questions above also apply to contracts that make external
+calls.
 :::
 
 ::: details Sources and attribution
 - [Solidity documentation — Security considerations](https://docs.soliditylang.org/en/latest/security-considerations.html) — Link, referenced only
 - [OpenZeppelin Contracts — ReentrancyGuard](https://docs.openzeppelin.com/contracts/5.x/api/utils#ReentrancyGuard) — Link, referenced only
 - [OpenZeppelin Contracts — Ownable](https://docs.openzeppelin.com/contracts/5.x/api/access#Ownable) — Link, referenced only
-- [Foundry Book — deal cheatcode](https://getfoundry.sh/reference/cheatcodes/deal) — Link, referenced only
-- [Blockchain@NTU Academy Builder starter](https://github.com/Blockchain-NTU-SG/academy-builder-starter) — Reuse (MIT), the `Registry` and the `TipRegistry` lab contract
+- [Foundry Book — prank cheatcode](https://getfoundry.sh/reference/cheatcodes/prank) — Link, referenced only
+- [Blockchain@NTU Academy Builder starter](https://github.com/Blockchain-NTU-SG/academy-builder-starter) — Reuse (MIT), the `NoticeRegistry` practice fixture
 :::
