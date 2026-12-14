@@ -73,8 +73,6 @@ Nothing is installed. Remix runs entirely in a browser tab.
 
 ## Guided walkthrough
 
-Before spending test ETH, try the same compile, deploy and call sequence using **Remix VM** in the Deploy & Run environment selector. After deploying, expand the instance under **Deployed Contracts**. Read the initial state, call a function that changes it, then read it again and check what changed. When you continue on Sepolia, select the injected wallet environment and confirm the chain before signing.
-
 :::: steps
 1. **Open Remix**
 
@@ -151,6 +149,17 @@ Before spending test ETH, try the same compile, deploy and call sequence using *
      <img src="/images/week-3/01-compile.png" alt="The Remix Solidity Compiler tab after a successful compile, showing the compiler version selector, the Compile Guestbook.sol button, Guestbook selected as the contract, and a green tick on the Compile icon." />
      <figcaption>Green tick means it compiled. It does not mean the contract is correct.</figcaption>
    </figure>
+
+   Before connecting your wallet, open **Deploy & Run Transactions** and
+   choose a **Remix VM** environment. Click **Deploy** and expand the new
+   Guestbook under **Deployed Contracts**. Click **getMessage** to see your
+   starting message. Enter a different message in **setMessage**, run it,
+   then click **getMessage** again. You should see the new message.
+
+   Remix runs these calls on a simulated chain with practice accounts. When
+   you switch to the browser wallet in the next step, you will select the
+   account that can sign. A public Sepolia deployment happens when you approve
+   the deployment transaction and it is included on Sepolia.
 
 4. **Connect your wallet**
 
