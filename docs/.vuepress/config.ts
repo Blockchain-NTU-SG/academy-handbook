@@ -158,7 +158,7 @@ export default defineUserConfig({
     },
     article: '/article/',
     cache: 'filesystem',
-    llmstxt: true,
+    llmstxt: { filter: page => page.frontmatter.search !== false },
     search: academySearch,
     codeHighlighter: {
       // The Academy intentionally keeps code examples on a dark editor

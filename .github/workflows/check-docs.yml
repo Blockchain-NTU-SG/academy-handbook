@@ -38,5 +38,8 @@ jobs:
       - name: Check internal documentation links
         run: npm run docs:check-links
 
+      - name: Check retired routes and generated indexes
+        run: npm run docs:check-retired
+
       - name: Check initial JavaScript payload
         run: npm run docs:check-payload

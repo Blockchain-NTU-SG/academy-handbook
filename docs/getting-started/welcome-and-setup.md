@@ -270,10 +270,7 @@ select the Academy learning page. It shows the recommended reading order,
 Handbook links and current task. Use the Handbook as the canonical source for
 what to learn and what each task requires.
 
-<figure class="academy-shot">
-  <img src="/images/getting-started/02-platform-dashboard.png" alt="The Blockchain@NTU Academy learning page in WCB, showing the Learning panel with the recommended reading order, handbook links and current task." />
-  <figcaption>Once approved, open the Learning panel to see what to read and work on next.</figcaption>
-</figure>
+WCB can change its layout. Look for the Academy learning page by name if the menu appears in a different place.
 
 ### Step 4 — Join the relevant Academy Telegram group
 

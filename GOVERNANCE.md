@@ -63,3 +63,10 @@ Landscape or Further Exploration.
 When a decision is not clear, pause the scope change and ask Education leadership
 or the relevant maintainer rather than inferring a new curriculum rule from one
 page.
+
+## Cohort release ownership
+
+The Education Team owns curriculum compatibility and reviewer expectations.
+Repository maintainers own the release references, site and tooling checks.
+Use the [cohort release checklist](./operations/cohort-release.md) to record
+the versions and evidence for a release before seeking maintainer approval.

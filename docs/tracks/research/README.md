@@ -1,6 +1,8 @@
 ---
 status: stub
 search: false
+head:
+  - [meta, { name: robots, content: noindex }]
 title: "Legacy Research track path"
 ---
 
