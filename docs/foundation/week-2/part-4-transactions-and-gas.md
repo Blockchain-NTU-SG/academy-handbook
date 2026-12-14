@@ -269,5 +269,5 @@ permission that outlives the swap.
 Two transactions use the same gas. Why might one pay a higher fee?
 
 ::: details Answer
-The effective price per unit of gas can differ. Compare gas used multiplied by the effective gas price.
+Gas measures how much work a transaction used. The fee also depends on what the sender paid per unit of gas. If the two transactions use the same amount of gas, the one with the higher price per unit costs more.
 :::

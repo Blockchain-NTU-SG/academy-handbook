@@ -156,5 +156,5 @@ question, scope or definition of done.
 You want to understand why a dashboard count changed. What could each Deep Dive practise on the same question?
 
 ::: details Answer
-A Builder can trace or implement how the interface counts records. A Researcher can define the population, check coverage and assess what the change supports.
+A Builder might follow a record from the contract event to the dashboard and check when the app adds it to the total. A Researcher might ask whether the dashboard began including another chain and compare the counts using the same coverage. Both can explain a change, using evidence from different parts of the system.
 :::

@@ -285,5 +285,5 @@ over.
 An AI tool suggests an unfamiliar command that writes to a contract. What would you verify before using it?
 
 ::: details Answer
-Check the command against official docs, inspect the network and address, and verify the intended state change in a safe test environment.
+Look up what the command does before running it. Check that it names the Sepolia network and the contract address you expect, then identify which function it calls and what should change. Try it in a simulated environment first if you can observe the same behaviour there.
 :::
