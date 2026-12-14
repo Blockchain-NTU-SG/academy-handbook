@@ -298,5 +298,5 @@ security claim.**
 Two proposed blocks both follow the rules. Can checking validity alone tell you which becomes canonical?
 
 ::: details Answer
-Both can pass validity checks. The consensus rules determine which accepted history nodes follow.
+Both blocks can follow the transaction rules. If they propose different histories, a node still needs a way to choose which history to extend. The network's consensus rules guide that choice.
 :::

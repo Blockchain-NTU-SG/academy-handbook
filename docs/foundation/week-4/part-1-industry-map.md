@@ -384,5 +384,5 @@ recognisability, not recommendations or endorsements.*
 Users pay a swap fee. What would you look up to estimate how much the protocol keeps?
 
 ::: details Answer
-Find how the fee splits between recipients, then apply the retained share within the same scope and time window.
+Start by finding out where the swap fee goes. If traders pay $100 in fees and $80 goes to liquidity providers, the protocol keeps $20 in this example. Check which split applied during the period you are studying before using it to estimate retained revenue.
 :::

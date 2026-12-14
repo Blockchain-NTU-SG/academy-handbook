@@ -274,5 +274,5 @@ you to start doing.
 An explorer and a dashboard report different activity totals. What would you align before comparing?
 
 ::: details Answer
-Match chain, contract set, time window and the definition of an activity. Then check which records each source covers.
+One dashboard might count activity across several chains while the explorer only shows Ethereum. Both totals can be correct. Before comparing them, check which chains, contracts and dates each source includes, and whether they count the same action. A single transaction can contain several swaps.
 :::
