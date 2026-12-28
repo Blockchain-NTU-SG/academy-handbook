@@ -29,6 +29,42 @@ out.
 
 **Anchor Mission:** [Week 4 mission](./anchor-mission.md) · 100 points
 
+## Essential learning path
+
+Choose tools that fit a Web3 question and explain which track capability you want to practise.
+
+Use the tool map and the optional track previews, then complete the Track Selection Card in the Anchor Mission. Use the industry map as a reference as you encounter new actors.
+
+## Try both tracks
+
+Both previews are optional. In each one, you will look at a system that keeps
+short records and ask a different question about how it works.
+
+**Builder in the browser (5–10 minutes).** Open the [Week 3 Remix walkthrough](../week-3/part-3-remix-lab.md#guided-walkthrough)
+and use its Guestbook example through the Remix VM practice in step 3. Change
+the starting message in the constructor, compile again, and deploy a new
+practice copy. Open the new copy and click **getMessage**. The new copy starts
+with your edited message because the constructor runs when a contract is
+created. The first copy keeps its own message. You can stop before connecting
+a wallet, and the VM runs in your browser.
+
+**Builder in a workspace (10–20 minutes once the workspace opens).** Follow the
+[Builder Starter setup](https://github.com/Blockchain-NTU-SG/academy-builder-starter).
+Find `contracts/src/Registry.sol`, where the Registry stores records, and
+`src/App.tsx`, where the page heading is defined. Start the app with
+`npm run dev` and open the URL from the setup guide. Edit the heading in
+`src/App.tsx` and save. The page shows your new heading, while the Registry
+still holds the same records.
+
+**Researcher (about 10 minutes).** In a fictional Registry, account A set a
+record at 09:00 UTC, B set one at 09:10, and A cleared its record at 09:20.
+How many distinct accounts appear in these observations? What evidence would
+you need to say how many accounts currently have a record?
+
+::: details Check your reasoning
+Two distinct accounts appear. To count current records, check current state or reconstruct it from a complete event history up to a specified block. Three observed events alone do not establish current state or the number of people involved.
+:::
+
 ## The arc
 
 ```mermaid

@@ -72,6 +72,8 @@ analysis. Here that includes the endpoint, retrieval time, chain, date range,
 and how the data was combined or summarised. Without those details, another
 researcher cannot reproduce or challenge the number.
 
+Keep the workflow in three stages. First obtain the CSV, snapshot and provenance together. Then run the SQL in DuckDB Web Shell. Finally chart the CSV and check the SQL result in a spreadsheet you already have, such as Calc, Excel or Google Sheets. Keep dates in UTC and verify that volume is numeric after import. Retain your SQL and record the source, chain, dates, unit and limitations beside your chart.
+
 ### Retrieve once; preserve the source
 
 The Python file below is a **provided retrieval utility, not a coding
@@ -128,10 +130,10 @@ python W7.3-free-public-data.py
 ```text
 Saved uniswap_ethereum_90days.csv: 90 dates, YYYY-MM-DD to YYYY-MM-DD (UTC)
 Saved W7.3-data-provenance.txt and W7.3-source-snapshot.json
-Open CSV in LibreOffice Calc to chart daily volume and compare the first and last 30 days.
+Open the CSV in a spreadsheet to chart daily volume and compare the first, middle and last 30 days.
 ```
 
-The dates change with the retrieval date. The run creates exactly three files:
+The dates change with the retrieval date. You can open the CSV in another spreadsheet with equivalent charting and formula support. The run creates exactly three files:
 the CSV, provenance text and source snapshot. The CSV should contain 90
 complete dates. If an error appears instead, keep the message and report it;
 do not replace missing values with guesses.
@@ -315,7 +317,7 @@ are not expected to match the dated fallback.
 
 Spot-check two dates with `WHERE day_utc IN
 (DATE 'YYYY-MM-DD', DATE 'YYYY-MM-DD')`, replacing the placeholders. Compare
-their values to the snapshot's `ethereum_total_usd`; hand-sum the Ethereum
+their values to `chain_breakdown.ethereum_total_usd` in the snapshot; hand-sum the Ethereum
 version entries for one date.
 
 ### Worked query: a different question
@@ -402,7 +404,7 @@ reasonable way to see whether the conclusion still holds. Mean, median and
 top-three concentration all summarise this same volume series. If only the
 mean rises because of a few spike days, the headline may need to be narrower.
 
-Open the CSV in Calc. The header row should show `day_utc` in column A and
+Open the CSV in your spreadsheet. The header row should show `day_utc` in column A and
 `volume_usd` in column B, with the first data row in row 2. If the import dialog
 appears, keep the comma delimiter so the two fields load into separate columns.
 Put the required formulas in empty cells or a small separate calculation area.
@@ -440,7 +442,7 @@ summarises. Read the evidence in this order: inspect the series, compare the
 mean, check whether the median moves in the same direction, measure the
 top-three share, then decide whether those views support the same story.
 
-In Calc, with CSV headers in row 1 and sorted dates, use:
+With CSV headers in row 1 and dates sorted, use these formulas in Calc, Excel or Google Sheets:
 
 | Quantity | First 30 (rows 2–31) | Last 30 (rows 62–91) |
 |---|---|---|
@@ -498,7 +500,7 @@ access](https://www.allium.so/use-case/academia).
 
 ## Hands-on task
 
-Aim for 60–75 minutes total, including reading. Produce one reproducible
+Use 60–75 minutes as a provisional estimate for reading and required work. Set aside separate blocks for retrieving and checking the data, running the queries, and charting your result. Allow extra time if you need to set up Python or wait for a data provider. Produce one reproducible
 analysis, with one simple line chart as part of the analysis and no additional
 report:
 
@@ -506,8 +508,8 @@ report:
    coverage query and spot-check two dates, including one version-sum check.
 2. Write one `CASE WHEN` / `GROUP BY` query for the first, middle and last
    30 days, returning `COUNT`, `AVG` and `MEDIAN`.
-3. Plot all 90 daily observations in one line chart in Calc.
-4. Cross-check first/last means in Calc and calculate top-three share for
+3. Plot all 90 daily observations in one line chart using Calc, Excel or Google Sheets.
+4. In the same spreadsheet, cross-check the first and last means and calculate top-three share for
    those windows. Calculate the percentage change in mean and median; use
    percentage points when comparing concentration.
 5. State your interpretation rule, then give a **90-word finding**. Say what

@@ -231,3 +231,11 @@ ledger operator can simply reverse a valid native-asset transfer.
 - [Web3 Internship Handbook](https://github.com/ethpanda-org/Web3-Internship-Handbook) — Reuse (permission granted, LXDAO); distributed-network visual adapted from its blockchain basics materials
 - [Gavin Wood — Less-techy: What Web 3.0 Is](https://gavwood.com/web3lt.html) — Link, referenced for the 2014 Web 3.0 origin and decentralised-web framing
 :::
+
+## Self-check
+
+A club ledger has one editor. What new problem would shared control solve, and what would it cost?
+
+::: details Answer
+Members could verify the same history without relying on that editor. They would need a way to agree on updates, and coordination adds cost.
+:::

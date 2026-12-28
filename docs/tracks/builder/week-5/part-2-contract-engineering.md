@@ -194,6 +194,31 @@ reverts with `AlreadyEndorsed`, and nothing changes.
 endorsements stay. Is that right? There is no single answer, but a good
 feature makes that choice on purpose and says so.
 
+::: details Optional practice · Give each room its own count
+In a separate Remix file, compile and deploy this example in Remix VM. Each
+room number is a key in the mapping. The mapping keeps a separate count for
+each key.
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract RoomCounter {
+    mapping(uint256 => uint256) public visits;
+
+    function recordVisit(uint256 room) external {
+        visits[room] += 1;
+    }
+}
+```
+
+Call **recordVisit** with room 2 twice, then read **visits** for rooms 2 and 3.
+You should see 2 and 0. Now change the increment to 2, compile and deploy
+a new copy. After one call for room 2, it should show 2 again. The function's
+parameter chooses which room entry changes. The mapping remains stored
+between calls to one deployed copy.
+:::
+
 ## Hands-on task
 
 Add **your own** feature to `Registry.sol`. Not endorsements: pick something

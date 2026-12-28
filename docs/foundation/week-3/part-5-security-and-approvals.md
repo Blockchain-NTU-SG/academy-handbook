@@ -69,9 +69,19 @@ That writes one number into that table. ==**Nothing moves.**== Later, Uniswap ca
 allowance, and moves your tokens.
 
 ::: important Why the two-step pattern exists at all
-A contract cannot reach into your wallet. It has no key. So the only way it can
-ever move your tokens is if ==**you** first write permission into the token's own
-storage.==
+In this ordinary ERC-20 example, you give a particular spender permission
+to transfer a limited amount. Imagine you hold 100 USDC and approve 40.
+Follow the two columns as the spender then transfers 25 USDC.
+
+| What happened | Your balance | Spender's remaining allowance |
+|---|---:|---:|
+| Before approval | 100 USDC | 0 USDC |
+| You approve 40 USDC | 100 USDC | 40 USDC |
+| The spender transfers 25 USDC | 75 USDC | 15 USDC |
+
+The approval changes the permission. The later transfer reduces both your
+balance and the remaining permission. This example assumes a finite allowance
+and no other transfers.
 
 The design makes the spender and amount explicit. The risk depends on which
 contract receives permission, how much it can spend, and whether that contract
@@ -92,7 +102,7 @@ That number is the largest a `uint256` can hold. In practice: **it could cover
 future holdings of this token for as long as the allowance stands.**
 
 ::: danger An old approval is a live liability
-The allowance does not expire. It survives you forgetting about the site, the
+A standard ERC-20 allowance has no built-in expiry. It survives you forgetting about the site, the
 team abandoning it, and the contract being compromised eighteen months later.
 
 If that contract is ever exploited, your tokens can be taken ==**without you doing
@@ -105,7 +115,7 @@ anything at all**==. You granted the permission years ago.
 |---|---|
 | Set a spending cap where the wallet allows it | Bounds the loss to what you meant to spend |
 | Review approvals periodically | [revoke.cash](https://revoke.cash/) or Etherscan's Token Approvals tool |
-| Use a separate wallet for experiments | An approval on a wallet with nothing in it costs nothing |
+| Use a separate wallet for experiments | Keep valuable holdings away from experimental approvals |
 
 ### Approvals versus signatures
 
@@ -229,4 +239,12 @@ the amount, the submission path and how long the permission lasts.
 - [ethereum.org — Security](https://ethereum.org/security/) — Reuse (CC BY 4.0), adapted
 - [SWC Registry](https://swcregistry.io/) — Link, referenced only
 - [Revoke.cash](https://revoke.cash/) — Link, referenced only
+:::
+
+## Self-check
+
+You approve a spender for 10 tokens and your balance stays the same. What changed?
+
+::: details Answer
+The spender gained permission to transfer up to the allowance under the token’s rules. The transfer and balance change are separate actions.
 :::

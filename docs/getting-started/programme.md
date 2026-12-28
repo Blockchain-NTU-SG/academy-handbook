@@ -43,7 +43,10 @@ tracked for cohort participants. Independent readers may follow the same tasks
 without formal points or progress tracking. W0 is onboarding and does not add
 points. Foundation uses one Anchor Mission per week. Deep Dive embeds one
 completion-based task in each Part, with no separate weekly deliverable. A task
-is Complete or returned for Revise; there is no partial-score rubric.
+is Complete when your evidence shows the essential outcome and your explanation
+shows the understanding the task asks for. Reviewers use Revise for a material
+gap and explain what evidence or correction is needed in WCB. Minor feedback
+can accompany a Complete outcome.
 
 ## How to read the handbook
 

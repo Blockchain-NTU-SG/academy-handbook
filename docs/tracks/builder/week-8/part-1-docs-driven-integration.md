@@ -281,6 +281,10 @@ so the price is only written when someone needs it. The method on this page
 works for both. Only the answers to the five questions change.
 :::
 
+If your W6 frontend is unfinished, you can read the integration docs and
+practise against the compatible Starter. Use your own implementation to
+collect the integration evidence below.
+
 ## Hands-on task
 
 Add a live **ETH / USD price from Chainlink Data Feeds** to the app you built

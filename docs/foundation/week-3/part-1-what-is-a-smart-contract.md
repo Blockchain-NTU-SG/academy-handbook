@@ -264,3 +264,11 @@ publishing something that anyone can poke, forever.
 - [ethereum.org — Interacting with smart contracts](https://ethereum.org/developers/docs/smart-contracts/interacting/) — Reuse (CC BY 4.0), adapted
 - [Web3 Internship Handbook](https://web3intern.xyz/zh/smart-contract-development/) — Reuse (permission granted); DApp interaction structure adapted with permission
 :::
+
+## Self-check
+
+A page says a contract counter is 15, but a direct read returns 14. What would you check first?
+
+::: details Answer
+Check the chain, contract address and block or time of each read. The page can show cached data or another deployment.
+:::
