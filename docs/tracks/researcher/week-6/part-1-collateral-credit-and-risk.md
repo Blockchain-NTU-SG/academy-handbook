@@ -218,12 +218,16 @@ repay the loan. If the market falls through 1,200 before a liquidation
 completes, for example because the price moves too fast, the oracle lags or
 the network is congested, unpaid debt may remain.
 
-| ETH price | Collateral value | Health factor | What it means |
+Read the bars from top to bottom as ETH falls in price. Each full bar
+represents a health factor of 1.5. At 1,500 USD the health factor reaches
+1.00, even though the collateral is still worth more than the debt.
+
+| ETH price (USD) | Collateral (USD) | Health factor | Relative to 1.5 |
 |---:|---:|---:|---|
-| 2,000 | 20,000 | 1.33 | Above the threshold |
-| 1,500 | 15,000 | 1.00 | At the boundary |
-| 1,200 | 12,000 | 0.80 | Collateral = debt |
-| 1,100 | 11,000 | 0.73 | Collateral < debt |
+| 2,000 | 20,000 | 1.33 | <progress aria-label="Health factor at 2000 USD per ETH" value="2000" max="2250" style="width:100%;accent-color:#248a9b"></progress> |
+| 1,500 | 15,000 | 1.00 | <progress aria-label="Health factor at 1500 USD per ETH" value="1500" max="2250" style="width:100%;accent-color:#248a9b"></progress> |
+| 1,200 | 12,000 | 0.80 | <progress aria-label="Health factor at 1200 USD per ETH" value="1200" max="2250" style="width:100%;accent-color:#248a9b"></progress> |
+| 1,100 | 11,000 | 0.73 | <progress aria-label="Health factor at 1100 USD per ETH" value="1100" max="2250" style="width:100%;accent-color:#248a9b"></progress> |
 
 **Academy schematic: a conditional lending failure path, not a claim that
 every liquidation produces bad debt:**
@@ -310,12 +314,18 @@ approaches 100%, borrowing becomes more expensive much faster because less
 liquidity is immediately available. These formulas explain the graph; they
 are not parameters to memorise or a live rate quote.
 
-The intended feedback is:
+Imagine a reserve with a base rate of 2%, a target utilisation of 80%,
+and slopes of 4 and 20 percentage points. These are fictional figures.
 
-> More borrowing → higher utilisation → less immediately available liquidity
-> → higher borrow rates, especially beyond the target → stronger incentives
-> to reduce debt and provide liquidity → utilisation may move back toward the
-> target.
+| Share borrowed | What the model adds to the base rate | Borrow rate |
+|---:|---|---:|
+| 40% | Half of the first 4 points | 4% |
+| 80% | All 4 points | 6% |
+| 90% | All 4 points and half of the next 20 | 16% |
+
+At 90%, half of the range from 80% to 100% has been used. The higher
+rate gives borrowers a reason to repay and suppliers a reason to add
+liquidity. Whether they do so depends on their alternatives.
 
 Higher rates create incentives for borrowers to repay or reduce borrowing,
 and higher supplier returns may attract new liquidity after the protocol's

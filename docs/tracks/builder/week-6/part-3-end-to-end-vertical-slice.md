@@ -188,6 +188,12 @@ Your README needs only five short parts:
 4. **Use it:** what to click, and what should happen.
 5. **Limits:** what it does not do yet.
 
+Start from your own W6 frontend. If it still has a missing step, trace the
+steps that already run and identify where the flow stops. Use the
+[Starter recovery guide](https://github.com/Blockchain-NTU-SG/academy-builder-starter#resume-after-a-blocker)
+for work you can do in parallel, then collect the end-to-end evidence once
+your frontend works.
+
 ## Hands-on task
 
 Build your **Week 6 mini dApp**: one working slice of your own contract from

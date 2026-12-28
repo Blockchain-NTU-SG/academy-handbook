@@ -23,4 +23,6 @@ weekly submission.
 
 **Required estimate: 255 minutes (4 h 15 min).** These are approximate learner-time estimates, not deadlines; revise them as learner evidence improves. Optional exploration is outside the estimate.
 
+Plan for several sessions. Read the integration documentation first, then implement and verify in a separate session. Leave room to reproduce the deployment and record evidence.
+
 **Assessment:** 3 Part tasks × 100 points = **300 points** in the Academy progression. Academy participants submit each Part for a **Complete** or **Revise** review. Independent readers may use the criteria to self-check without formal point tracking. There are no partial scores.
