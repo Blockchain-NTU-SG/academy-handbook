@@ -182,6 +182,11 @@ is the project you use for all of Week 5 and Week 6.
 | `npm run read` | Runs `scripts/read.ts` against Sepolia |
 | `npm run dev` | Starts the frontend in your workspace |
 
+<figure class="academy-shot">
+  <img src="/images/builder-starter-local.jpg" alt="Local Registry starter with Sepolia chain ID 11155111, nine ABI entries and four unfinished sections for accounts, reads, writes and events." />
+  <figcaption>After running <code>npm run dev</code>, open the address Vite prints. Look for Sepolia and the chain ID near the top. The disabled buttons mark the features you will build in Week 6. The page has loaded correctly even though it cannot connect a wallet yet.</figcaption>
+</figure>
+
 Open `package.json` and find the `"scripts"` section. Every `npm run x` is a
 shortcut for the command written next to `x`. When something breaks, that is
 the first place to look.
@@ -379,5 +384,5 @@ This Part is worth **100 points** in the Academy progression. Academy participan
 - [Foundry Book — Projects](https://getfoundry.sh/projects/project-layout) — Link, referenced only
 - [viem — Getting started](https://viem.sh/docs/getting-started) — Link, referenced only
 - [Node.js — process.loadEnvFile](https://nodejs.org/api/process.html#processloadenvfilepath) — Link, referenced only
-- [Blockchain@NTU Academy Builder starter](https://github.com/Blockchain-NTU-SG/academy-builder-starter) — Reuse (MIT), code excerpts from `scripts/read.ts` and `scripts/client.ts`
+- [Blockchain@NTU Academy Builder starter](https://github.com/Blockchain-NTU-SG/academy-builder-starter) — Reuse (MIT), code excerpts from `scripts/read.ts` and `scripts/client.ts`, and an Academy screenshot of the local frontend at revision `20381c5`
 :::

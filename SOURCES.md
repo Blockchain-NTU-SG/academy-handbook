@@ -1,5 +1,7 @@
 # Sources
 
+The W5P1 Builder screenshot is an Academy capture of the [local Starter frontend at 20381c5](https://github.com/Blockchain-NTU-SG/academy-builder-starter/tree/20381c5). The Starter retains its MIT licence and separate club logo attribution.
+
 Upstream materials used in this curriculum, and what we may do with each.
 
 | Label | Meaning |
