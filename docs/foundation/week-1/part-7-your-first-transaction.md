@@ -54,6 +54,8 @@ Work carefully and keep what you produce — the sender address (Account 1), the
 hash, and the link.
 :::
 
+If your wallet, faucet or explorer gives an unexpected result, use [Sepolia troubleshooting](../../getting-started/testnet-troubleshooting.md).
+
 ## Learning objectives
 
 - Install and set up a wallet, and secure its recovery phrase
@@ -77,9 +79,11 @@ make spam costly. Part 4 explains how Ethereum splits and burns those fees.**
 | **Transaction fee** | Gas used × gas price. What actually leaves your balance |
 
 ::: tip The key idea
-**Complexity costs more.** Sending ETH is the cheapest thing you can do. Calling
-a contract costs more. Deploying one costs much more — you will feel this in
-Week 3.
+A plain ETH transfer between ordinary accounts uses 21,000 gas. At an
+effective price of 2 gwei per unit, the fee is 42,000 gwei, or 0.000042 ETH.
+Your wallet estimates the fee before you sign. Afterwards, multiply the
+receipt's gas used by its effective gas price to check what you paid.
+Contract calls often use more gas, depending on the work they perform.
 :::
 
 ## Guided walkthrough
@@ -462,4 +466,12 @@ your own words, about your own hash.
 - [Google Cloud Web3 — Ethereum Sepolia faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia) — Link, referenced only
 - [Coinbase Developer Platform Faucet](https://portal.cdp.coinbase.com/products/faucet) — Link, referenced only
 - [Uniswap](https://app.uniswap.org/) — Link, referenced only
+:::
+
+## Self-check
+
+Your wallet shows a transaction hash, and the explorer marks it pending. What can you conclude?
+
+::: details Answer
+You have an identifier to track. You still need the receipt and the execution status to know the outcome.
 :::

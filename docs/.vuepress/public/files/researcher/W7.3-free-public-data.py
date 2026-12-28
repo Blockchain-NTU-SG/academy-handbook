@@ -113,7 +113,7 @@ def main():
     )
     print(f"Saved {csv_path}: 90 dates, {first_day} to {last_day} (UTC)")
     print("Saved W7.3-data-provenance.txt and W7.3-source-snapshot.json")
-    print("Open CSV in LibreOffice Calc to chart daily volume and compare the first, middle and last 30 days.")
+    print("Open the CSV in a spreadsheet to chart daily volume and compare the first, middle and last 30 days.")
 
 
 if __name__ == "__main__":

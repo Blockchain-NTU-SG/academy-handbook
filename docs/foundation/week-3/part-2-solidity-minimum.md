@@ -66,6 +66,10 @@ contract Guestbook {
 }
 ```
 
+If you call `setMessage("Meet at 6")`, the contract replaces “Hello” with
+“Meet at 6”. A later reader sees the new message because the contract
+stores the text between calls.
+
 Ask two questions:
 
 - **What does this program remember?** A message.
@@ -329,4 +333,12 @@ broken — it compiles and runs. It simply cannot do the thing its users assume.
 - [Solidity by Example](https://solidity-by-example.org/) — Link, referenced only
 - [ethereum.org — Anatomy of smart contracts](https://ethereum.org/developers/docs/smart-contracts/anatomy/) — Reuse (CC BY 4.0), adapted
 - [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts) — Reuse (MIT), referenced
+:::
+
+## Self-check
+
+A function receives a value and returns its double without storing it. What changes in contract storage?
+
+::: details Answer
+Nothing changes from that computation alone. Returning a result and assigning a persistent state variable are separate actions.
 :::

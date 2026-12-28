@@ -38,7 +38,7 @@ deployed and called a contract inside Remix. Remix did a lot for you: it held
 the code, compiled it, picked a network and showed you buttons.
 
 **No programming background beyond Foundation is assumed.** From now on you
-will work with code in a folder on your laptop, tools in a terminal and scripts
+will work with code in a workspace folder, tools in a terminal and scripts
 that talk to the chain. This Part introduces those tools and shows how their
 pieces connect; you do not need to arrive comfortable with a terminal or
 JavaScript.
@@ -78,9 +78,9 @@ additional time. It is one-time environment setup, not required task work.
 
 | Tool or file | What it does here |
 |---|---|
-| **Terminal** | Runs text commands inside a current folder on your laptop. A command is what you type; output is what the tool prints back. |
+| **Terminal** | Runs text commands inside a current folder in your workspace. A command is what you type; output is what the tool prints back. |
 | **Git** | Tracks project changes and shares them through GitHub. The Git CLI is its terminal-based form. |
-| **Node.js** | Runs JavaScript and TypeScript tools on your laptop. |
+| **Node.js** | Runs JavaScript and TypeScript tools on your workspace. |
 | **npm** | Installs JavaScript packages and runs project shortcuts. |
 | **`package.json`** | Lists project packages and the shortcuts available through `npm run`. |
 | **TypeScript** | JavaScript with optional type labels that help tools catch mistakes. |
@@ -103,8 +103,12 @@ cd academy-builder-starter # move into the project folder
 cd ..                     # move up one folder
 ```
 
-The first command assumes you kept Git's default clone-folder name. If you
-chose a different name when cloning, move into that folder instead.
+Run one command at a time. The lines beginning with `#` explain the
+commands. After `pwd`, the terminal prints the path to your current folder.
+If `ls` already lists `package.json` and `contracts`, you are in the project
+folder. Otherwise, move into the folder you cloned, using its actual name.
+Run `pwd` again to see the change. The last command takes you back up one
+level. Return to the project folder before running npm commands.
 
 If a command starts a server and keeps the terminal occupied, press **Ctrl+C**
 to stop that process. On Windows, use [Microsoft's official WSL installation
@@ -118,7 +122,7 @@ Git:
 
 | Command | Meaning |
 |---|---|
-| `git clone --recurse-submodules <url>` | Copy the project and its test-library submodule to your laptop. |
+| `git clone --recurse-submodules <url>` | Copy the project and its test-library submodule to your workspace. |
 | `git status` | Show which files changed. |
 | `git switch -c <name>` | Create and move to your own branch. |
 | `git fetch` | Download the latest remote history without merging it into your branch. |
@@ -176,11 +180,20 @@ is the project you use for all of Week 5 and Week 6.
 | `npm run compile` | `forge build`, then exports the ABI into `shared/contract.ts` |
 | `forge test` | Runs the Solidity tests on a local, throwaway chain. No Sepolia, no gas |
 | `npm run read` | Runs `scripts/read.ts` against Sepolia |
-| `npm run dev` | Starts the frontend on your laptop |
+| `npm run dev` | Starts the frontend in your workspace |
+
+<figure class="academy-shot">
+  <img src="/images/builder-starter-local.jpg" alt="Local Registry starter with Sepolia chain ID 11155111, nine ABI entries and four unfinished sections for accounts, reads, writes and events." />
+  <figcaption>After running <code>npm run dev</code>, open the address Vite prints. Look for Sepolia and the chain ID near the top. The disabled buttons mark the features you will build in Week 6. The page has loaded correctly even though it cannot connect a wallet yet.</figcaption>
+</figure>
 
 Open `package.json` and find the `"scripts"` section. Every `npm run x` is a
 shortcut for the command written next to `x`. When something breaks, that is
 the first place to look.
+
+::: details Try reading terminal output
+Run `node -e "const chain = 'Sepolia'; console.log(chain)"` in the terminal. It prints `Sepolia`. Change the text between the single quotes to `Practice` and rerun. The output changes because `console.log` prints the value stored in `chain`. This example needs no wallet or RPC.
+:::
 
 ### Settings live in `.env`
 
@@ -241,7 +254,7 @@ then run and verify the result.
 
 ### Worked example: trace `npm run read`
 
-Run it first, from the repository root, after `cp .env.example .env`:
+Run it first, from the repository root, after creating `.env` using the starter README:
 
 ```bash
 npm run read
@@ -319,8 +332,11 @@ answer printed.
 
 ## Hands-on task
 
-1. **Run the stack.** Clone the starter (follow its README), then run
-   `npm run compile`, `forge test` and `npm run read`.
+1. **Run the stack.** Open your personal workspace using the starter README.
+   Run `npm run doctor` when the starter includes it. Then run
+   `npm run compile`, `forge test` and `npm run read` from the repository root.
+   If only the live read fails, use [Sepolia troubleshooting](../../../getting-started/testnet-troubleshooting.md)
+   and keep your local compile and test results while you retry.
 2. **Read one more value.** Add one line to `scripts/read.ts` that prints a
    new piece of live Sepolia data, for example the latest block number or the
    owner's ETH balance. Use a function from the viem public client. Run it
@@ -337,7 +353,7 @@ transaction or use test ETH. Timing and other terminal formatting may differ.
 :::
 
 **Out of scope:** deploying anything, changing the contract and changing the
-frontend. Those come in Parts 2 to 4.
+frontend. Contract work follows in W5P2 and W5P3. Frontend integration starts in W6P1.
 
 ::: tip If something fails
 Read the error first. Most first-run problems are the wrong Node version
@@ -368,5 +384,5 @@ This Part is worth **100 points** in the Academy progression. Academy participan
 - [Foundry Book — Projects](https://getfoundry.sh/projects/project-layout) — Link, referenced only
 - [viem — Getting started](https://viem.sh/docs/getting-started) — Link, referenced only
 - [Node.js — process.loadEnvFile](https://nodejs.org/api/process.html#processloadenvfilepath) — Link, referenced only
-- [Blockchain@NTU Academy Builder starter](https://github.com/Blockchain-NTU-SG/academy-builder-starter) — Reuse (MIT), code excerpts from `scripts/read.ts` and `scripts/client.ts`
+- [Blockchain@NTU Academy Builder starter](https://github.com/Blockchain-NTU-SG/academy-builder-starter) — Reuse (MIT), code excerpts from `scripts/read.ts` and `scripts/client.ts`, and an Academy screenshot of the local frontend at revision `20381c5`
 :::

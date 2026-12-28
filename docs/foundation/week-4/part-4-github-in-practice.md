@@ -332,6 +332,14 @@ What you used, and where it came from.
 ```
 :::
 
+## Self-check
+
+You edit a file in your fork. When does the upstream project receive the change?
+
+::: details Answer
+An upstream maintainer must merge the change through their workflow. Saving, committing and pushing to your fork update your copy.
+:::
+
 ::: important A README that works
 The demo above turns the source into the front door a reviewer reads. Keep the
 sections that fit your direction, but make the work understandable and

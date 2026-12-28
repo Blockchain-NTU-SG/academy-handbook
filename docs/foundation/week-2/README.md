@@ -33,6 +33,12 @@ from here on.
 
 **Anchor Mission:** [Week 2 mission](./anchor-mission.md) · 100 points
 
+## Essential learning path
+
+Explain what executes a transaction, what its fee pays for, and what extra trust a bridge introduces.
+
+Reopen your Week 1 receipt when you reach gas. Complete the Anchor Mission with your own chain and trust comparison. Use the wider chain catalogue as reference.
+
 ## The arc
 
 ```mermaid

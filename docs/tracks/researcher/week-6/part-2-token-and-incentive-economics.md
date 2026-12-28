@@ -213,6 +213,15 @@ unlocked token goes to its recipient and counts as circulating.
 4. **Who receives the 60m?** Team 25m (41.67%), investors 20m (33.33%),
    ecosystem 15m (25%). Team and investors together get 45m, or **75%**.
 
+The two bars use the same maximum supply of one billion tokens.
+The increase is the 60 million tokens in the next unlock.
+
+Before · 475 million circulating
+<progress aria-label="475 million circulating out of one billion" value="475" max="1000" style="width:100%;accent-color:#248a9b"></progress>
+
+After · 535 million circulating
+<progress aria-label="535 million circulating out of one billion" value="535" max="1000" style="width:100%;accent-color:#248a9b"></progress>
+
 Most of the new transferable supply goes to insiders rather than users. That
 is worth noting. It still does not tell you whether they will sell.
 

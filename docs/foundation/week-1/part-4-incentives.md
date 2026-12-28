@@ -218,3 +218,11 @@ do?**==
 *Named assets are illustrative. Nothing here is financial advice, and nothing
 here is a claim about future prices.*
 :::
+
+## Self-check
+
+A validator gains a reward for participating honestly. Does the reward make dishonesty impossible?
+
+::: details Answer
+The reward changes the incentives. The design still depends on potential gains from cheating, penalties and whether violations can be detected.
+:::

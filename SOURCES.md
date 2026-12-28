@@ -1,5 +1,7 @@
 # Sources
 
+The W5P1 Builder screenshot is an Academy capture of the [local Starter frontend at 20381c5](https://github.com/Blockchain-NTU-SG/academy-builder-starter/tree/20381c5). The Starter retains its MIT licence and separate club logo attribution.
+
 Upstream materials used in this curriculum, and what we may do with each.
 
 | Label | Meaning |
@@ -72,6 +74,8 @@ Choose a License · GitHub Skills · BuildAnything · Microsoft Learn · Dune ·
 Graph · Foundry Book · Berkeley DeFi MOOC · ethresear.ch · Solodit · The Onchain
 State Singapore Web3 Landscape · Binance Research Industry Map (March 2025) ·
 Artemis / Stablecoin.fyi Stablecoin Market Landscape · [Web3Intern security](https://web3intern.xyz/zh/security/) (reference-only) · [Gavin Wood — Less-techy: What Web 3.0 Is](https://gavwood.com/web3lt.html)
+
+Week 1 Part 5 references [Circle on USDC](https://www.circle.com/usdc) and [Ethereum on smart contract security](https://ethereum.org/developers/docs/smart-contracts/security/) for the issuer and contract risk examples.
 
 The Week 1 hands-on pages also link to the [Coinbase Developer Platform
 Faucet](https://portal.cdp.coinbase.com/products/faucet) and
