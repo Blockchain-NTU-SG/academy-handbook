@@ -79,9 +79,11 @@ make spam costly. Part 4 explains how Ethereum splits and burns those fees.**
 | **Transaction fee** | Gas used × gas price. What actually leaves your balance |
 
 ::: tip The key idea
-**Complexity costs more.** Sending ETH is the cheapest thing you can do. Calling
-a contract costs more. Deploying one costs much more — you will feel this in
-Week 3.
+A plain ETH transfer between ordinary accounts uses 21,000 gas. At an
+effective price of 2 gwei per unit, the fee is 42,000 gwei, or 0.000042 ETH.
+Your wallet estimates the fee before you sign. Afterwards, multiply the
+receipt's gas used by its effective gas price to check what you paid.
+Contract calls often use more gas, depending on the work they perform.
 :::
 
 ## Guided walkthrough

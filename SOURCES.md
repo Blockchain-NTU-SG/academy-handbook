@@ -73,6 +73,8 @@ Graph · Foundry Book · Berkeley DeFi MOOC · ethresear.ch · Solodit · The On
 State Singapore Web3 Landscape · Binance Research Industry Map (March 2025) ·
 Artemis / Stablecoin.fyi Stablecoin Market Landscape · [Web3Intern security](https://web3intern.xyz/zh/security/) (reference-only) · [Gavin Wood — Less-techy: What Web 3.0 Is](https://gavwood.com/web3lt.html)
 
+Week 1 Part 5 references [Circle on USDC](https://www.circle.com/usdc) and [Ethereum on smart contract security](https://ethereum.org/developers/docs/smart-contracts/security/) for the issuer and contract risk examples.
+
 The Week 1 hands-on pages also link to the [Coinbase Developer Platform
 Faucet](https://portal.cdp.coinbase.com/products/faucet) and
 [Uniswap](https://app.uniswap.org/) as reference tools. [Moledao's Web3
