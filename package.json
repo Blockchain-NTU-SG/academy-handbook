@@ -15,7 +15,8 @@
     "docs:check-times": "node scripts/check-reading-times.mjs",
     "docs:check-links": "node scripts/check-internal-links.mjs",
     "docs:preview": "http-server docs/.vuepress/dist",
-    "vp-update": "npx vp-update"
+    "vp-update": "npx vp-update",
+    "docs:check-retired": "node scripts/check-retired-routes.mjs"
   },
   "overrides": {
     "@mdit/plugin-attrs": "1.2.0",

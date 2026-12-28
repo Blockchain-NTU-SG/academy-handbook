@@ -2,6 +2,8 @@
 week: 8
 status: stub
 search: false
+head:
+  - [meta, { name: robots, content: noindex }]
 title: "Legacy Week 8 PoW path"
 ---
 

@@ -54,6 +54,7 @@ npm run docs:check-marks
 npm run docs:build
 npm run docs:check-times
 npm run docs:check-links
+npm run docs:check-retired
 npm run docs:check-payload
 ```
 
@@ -85,7 +86,7 @@ history remains concise.
 
 Pull requests targeting `main` automatically run `npm ci`,
 `npm run docs:check-marks`, `npm run docs:build`,
-`npm run docs:check-times`, `npm run docs:check-links` and
+`npm run docs:check-times`, `npm run docs:check-links`, `npm run docs:check-retired` and
 `npm run docs:check-payload` on Node.js 22 through
 the documentation build check. These checks validate the handbook only; they do
 not deploy Pages.
