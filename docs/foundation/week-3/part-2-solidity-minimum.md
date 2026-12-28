@@ -66,6 +66,10 @@ contract Guestbook {
 }
 ```
 
+If you call `setMessage("Meet at 6")`, the contract replaces “Hello” with
+“Meet at 6”. A later reader sees the new message because the contract
+stores the text between calls.
+
 Ask two questions:
 
 - **What does this program remember?** A message.

@@ -148,6 +148,12 @@ code and use familiar tools. It does not tell you who secures the network.
 - **Polygon PoS** is a connected, independently secured sidechain-style network
   that is also EVM-compatible.
 
+Imagine deploying the same Guestbook code on two EVM networks. On the first
+network you change the message to “Meet at 6”. The second copy still shows
+“Hello” because each network keeps its own record of the contract's state.
+The EVM tells both networks how to run the code. Each network records the
+result of the calls it processes.
+
 Think of EVM compatibility like two computers supporting the same operating
 system: compatible software can run on both, but the computers are still
 separate machines with their own owners and security. The analogy stops there —

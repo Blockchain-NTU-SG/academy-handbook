@@ -80,12 +80,12 @@ questions.
 
 ### The central tension
 
-Most of what follows reduces to one pressure.
+A network that processes more data may need faster machines. Higher costs can make it harder for some people to run a validator. How many participate also depends on rewards, hardware prices and the network’s rules.
 
 ```mermaid
 flowchart TD
-  S["<b>Optimise for speed</b>"] --> S1["more data<br/>per node"] --> S2["bigger machines"] --> S3["<b>fewer validators</b>"]
-  S3 -.->|or| O["<b>Optimise for openness</b>"] --> O1["more independent<br/>validators"] --> O2["more coordination"] --> O3["<b>slower and dearer</b>"]
+  S["<b>Optimise for speed</b>"] --> S1["more data<br/>per node"] --> S2["bigger machines"] --> S3["higher cost<br/>to participate"]
+  O["<b>Optimise for openness</b>"] --> O1["more independent<br/>validators"] --> O2["more coordination"] --> O3["possible delays"]
 ```
 
 You will hear this framed as the **blockchain trilemma** — decentralisation,

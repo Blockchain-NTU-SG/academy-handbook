@@ -59,7 +59,16 @@ can verify. ==**Only one thing changes state: a transaction.**==
 
 Imagine the shared record says Alice has 1 ETH and Ben has 0 ETH. Alice's wallet
 asks to send Ben 0.1 ETH. If the request is accepted, the next snapshot says
-Alice has 0.9 ETH and Ben has 0.1 ETH.
+Alice has 0.9 ETH and Ben has 0.1 ETH. Set aside the transaction fee for
+this first example so you can follow the transfer itself.
+
+| Account | Before | Change | After |
+|---|---:|---:|---:|
+| Alice | 1 ETH | −0.1 ETH | 0.9 ETH |
+| Ben | 0 ETH | +0.1 ETH | 0.1 ETH |
+
+The two balances still add up to 1 ETH. On Ethereum, Alice would also pay
+a fee, so her actual balance would be slightly lower.
 
 That signed request is a **transaction**: an instruction to change state. A
 payment is one kind of transaction. Others deploy programs, call functions, or

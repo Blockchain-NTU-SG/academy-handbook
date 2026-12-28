@@ -326,18 +326,18 @@ The part reviewers actually care about.
 
 What does not work yet, and what you would do next.
 
+## Sources and AI assistance
+
+What you used, and where it came from.
+```
+:::
+
 ## Self-check
 
 You edit a file in your fork. When does the upstream project receive the change?
 
 ::: details Answer
 An upstream maintainer must merge the change through their workflow. Saving, committing and pushing to your fork update your copy.
-:::
-
-## Sources and AI assistance
-
-What you used, and where it came from.
-```
 :::
 
 ::: important A README that works
