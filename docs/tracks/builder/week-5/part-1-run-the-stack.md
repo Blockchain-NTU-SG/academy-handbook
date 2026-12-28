@@ -103,8 +103,12 @@ cd academy-builder-starter # move into the project folder
 cd ..                     # move up one folder
 ```
 
-The first command assumes you kept Git's default clone-folder name. If you
-chose a different name when cloning, move into that folder instead.
+Run one command at a time. The lines beginning with `#` explain the
+commands. After `pwd`, the terminal prints the path to your current folder.
+If `ls` already lists `package.json` and `contracts`, you are in the project
+folder. Otherwise, move into the folder you cloned, using its actual name.
+Run `pwd` again to see the change. The last command takes you back up one
+level. Return to the project folder before running npm commands.
 
 If a command starts a server and keeps the terminal occupied, press **Ctrl+C**
 to stop that process. On Windows, use [Microsoft's official WSL installation

@@ -165,9 +165,11 @@ flowchart TD
   F --> H["Read again"]
 ```
 
-The page should reflect these states honestly: a popup still waiting for the
-user is not a pending transaction, and a hash is not a mined success. Refresh
-displayed state only after the receipt says the write succeeded.
+Imagine changing your record from “Library” to “Lab”. While the wallet
+asks you to sign, the page can still show “Library”. Once you have a hash,
+the app can use its RPC connection to look for a receipt. If the receipt
+reports success, read the record again and show the returned value. If the
+write reverted, explain the failure and keep the previous record visible.
 
 | Stage | What the user sees | How you know |
 |---|---|---|

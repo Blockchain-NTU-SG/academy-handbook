@@ -233,17 +233,20 @@ USDC. The starting price is still 2,000 USDC per ETH.
 | 100 ETH / 200,000 USDC | 18,132.22 | 1,813.22 | 9.34% |
 | 200 ETH / 400,000 USDC | 18,993.19 | 1,899.32 | 5.03% |
 
-**Academy schematic: same initial price and 10 ETH trade; illustrative
-comparison, not a live quote:**
+The bars compare how far the average price fell below the starting spot
+price of 2,000 USDC per ETH. Both include the fee. Each full bar represents
+a 10% difference.
 
-```mermaid
-flowchart TB
-  accTitle: Constant-product depth comparison
-  accDescr: The same initial price and trade enter shallower or deeper pools; the deeper pool returns more output with less price impact.
-  S["Same starting spot price<br/>2,000 USDC / ETH"] --> T{"Same trade<br/>10 ETH; 0.3% fee"}
-  T --> A["Shallower pool<br/>greater price impact<br/>less USDC out"]
-  T --> B["Deeper pool<br/>smaller price impact<br/>more USDC out"]
-```
+100 ETH pool · 9.34%
+<progress aria-label="100 ETH pool, 9.34% below starting spot" value="9.34" max="10" style="width:100%;accent-color:#248a9b"></progress>
+
+200 ETH pool · 5.03%
+<progress aria-label="200 ETH pool, 5.03% below starting spot" value="5.03" max="10" style="width:100%;accent-color:#248a9b"></progress>
+
+The same 10 ETH sale adds 10% to the smaller pool's ETH reserve and
+only 5% to the larger one. In the larger pool, each part of the sale
+therefore takes place closer to the starting price. The final spot price
+describes the next small trade, while the average reflects the whole sale.
 
 A deeper pool absorbs this same trade with a smaller change in its reserve
 ratio. The illustration holds starting price, trade size and fee constant;
