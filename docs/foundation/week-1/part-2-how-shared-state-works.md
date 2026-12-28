@@ -59,7 +59,16 @@ can verify. ==**Only one thing changes state: a transaction.**==
 
 Imagine the shared record says Alice has 1 ETH and Ben has 0 ETH. Alice's wallet
 asks to send Ben 0.1 ETH. If the request is accepted, the next snapshot says
-Alice has 0.9 ETH and Ben has 0.1 ETH.
+Alice has 0.9 ETH and Ben has 0.1 ETH. Set aside the transaction fee for
+this first example so you can follow the transfer itself.
+
+| Account | Before | Change | After |
+|---|---:|---:|---:|
+| Alice | 1 ETH | −0.1 ETH | 0.9 ETH |
+| Ben | 0 ETH | +0.1 ETH | 0.1 ETH |
+
+The two balances still add up to 1 ETH. On Ethereum, Alice would also pay
+a fee, so her actual balance would be slightly lower.
 
 That signed request is a **transaction**: an instruction to change state. A
 payment is one kind of transaction. Others deploy programs, call functions, or
@@ -248,4 +257,12 @@ assumptions.
 - [ethereum.org — Nodes and clients](https://ethereum.org/developers/docs/nodes-and-clients/) — Reuse (CC BY 4.0), adapted
 - [ethereum.org — Intro to Ethereum](https://ethereum.org/developers/docs/intro-to-ethereum/) — Reuse (CC BY 4.0), adapted
 - [Web3 Internship Handbook](https://github.com/ethpanda-org/Web3-Internship-Handbook) — Reuse (permission granted, LXDAO); block-structure and block-to-blockchain visuals adapted from its blockchain basics materials
+:::
+
+## Self-check
+
+Two nodes start with the same balance and receive two valid payments that together exceed it. Why does order matter?
+
+::: details Answer
+The first payment can spend the available balance. Applying the other first could produce a different recipient balance, so the nodes need the same accepted order.
 :::

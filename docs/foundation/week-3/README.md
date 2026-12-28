@@ -27,6 +27,12 @@ made of code. This is the week you write one, deploy it, and call it.
 
 **Anchor Mission:** [Week 3 mission](./anchor-mission.md) · 100 points
 
+## Essential learning path
+
+Predict which calls read state and which can change it. Explain what a token approval permits.
+
+Work through the Remix lab and complete the Anchor Mission. Keep the chain and deployment address beside your evidence. Refer back to Week 2 when checking gas and execution status.
+
 ## The arc
 
 ```mermaid

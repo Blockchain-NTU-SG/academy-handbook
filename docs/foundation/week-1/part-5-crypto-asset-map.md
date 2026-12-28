@@ -6,6 +6,12 @@ status: drafting
 owner: "Director of Education"
 reading_time: "25 min"
 sources:
+  - name: "Circle — USDC"
+    url: "https://www.circle.com/usdc"
+    label: "Link"
+  - name: "ethereum.org — Smart contract security"
+    url: "https://ethereum.org/developers/docs/smart-contracts/security/"
+    label: "Link"
   - name: "ethereum.org — Stablecoins"
     url: "https://ethereum.org/stablecoins/"
     label: "Reuse"
@@ -72,13 +78,17 @@ a table of who owns how much. USDC on Ethereum is one contract's ledger.
 |---|---|---|
 | Exists because | The protocol says so | A contract says so |
 | Can be frozen by an issuer | No | **Yes**, if the contract allows it |
-| Can be lost to a contract bug | No | **Yes** |
-| Pays the transaction fee | **Yes** | No — you need ETH to pay the fee as well |
+| Can a contract bug put it at risk? | Yes, if a contract holds or manages the ETH | Yes, including bugs in the token contract |
+| Pays the transaction fee | **Yes** | An ordinary Ethereum transaction pays its fee in ETH |
 
 ::: warning Every beginner hits this once
-==**Holding only USDC on Ethereum means you cannot move it.**== Moving it requires
-calling a contract, calling a contract requires gas, and the resulting
-transaction fee is paid in ETH.
+Your wallet can show ETH and USDC together because it reads two balances.
+Ethereum records your ETH balance directly. For USDC, the wallet asks the
+token contract issued by Circle how much your address holds.
+
+If you send USDC from an ordinary Ethereum account and pay your own fee,
+you need ETH as well. The transfer calls the USDC contract, and Ethereum
+charges for that work in ETH. Some apps arrange for someone else to pay.
 :::
 
 ### Three questions to ask about any asset
@@ -250,6 +260,7 @@ generalises it into a tool you can point at anything.
 :::
 
 ::: details Further exploration — optional, not assessed
+- [Circle — USDC](https://www.circle.com/usdc) and [Ethereum — Smart contract security](https://ethereum.org/developers/docs/smart-contracts/security/) — Link, issuer and contract risks
 - [ethereum.org — Stablecoins](https://ethereum.org/stablecoins/) — the models compared, including algorithmic
 - [ethereum.org — NFTs](https://ethereum.org/nft/) — uses beyond collectibles
 - [ethereum.org — What is ether](https://ethereum.org/eth/) — why the native asset is structurally different
@@ -265,4 +276,12 @@ generalises it into a tool you can point at anything.
 
 *Named assets are illustrative examples chosen for recognisability, not
 recommendations. Nothing here is financial advice.*
+:::
+
+## Self-check
+
+Two tokens trade at the same price. What extra fact helps compare their economic roles?
+
+::: details Answer
+Ask what each token lets a holder do, such as paying network fees, claiming a redeemable asset or voting. A price alone does not tell you its rights.
 :::

@@ -4,6 +4,8 @@ prev: /getting-started/regulatory-awareness.html
 
 # Foundation
 
+Try the optional self-checks beside the lessons to practise explaining what you learned. They need no submission and earn no points.
+
 Weeks 1–4 build the shared map that both Deep Dive tracks use. Read them in
 order:
 
